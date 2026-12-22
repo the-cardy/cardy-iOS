@@ -23,14 +23,20 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testOpensAddCardAndReturnsToRoot() throws {
         let app = XCUIApplication()
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
+        let rootBar = app.navigationBars["cardy"]
+        XCTAssertTrue(rootBar.waitForExistence(timeout: 5))
+        app.buttons["내 카드 추가"].tap()
+
+        let addCardBar = app.navigationBars["내 카드 추가"]
+        XCTAssertTrue(addCardBar.waitForExistence(timeout: 5))
+        addCardBar.buttons["cardy"].tap()
+
+        XCTAssertTrue(rootBar.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["내 카드 추가"].exists)
     }
 
     @MainActor

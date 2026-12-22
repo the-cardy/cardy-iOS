@@ -9,11 +9,22 @@ import Testing
 @testable import cardy
 
 struct cardyTests {
+    @MainActor
+    @Test func addCardLoadsCardsFromInjectedRepository() async {
+        let expected = [Card(id: "fixture-1", name: "테스트 카드")]
+        let viewModel = AddCardViewModel(cardRepository: StubCardRepository(cards: expected))
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
+        await viewModel.loadCards()
+
+        #expect(viewModel.cards == expected)
+        #expect(!viewModel.loadFailed)
     }
+}
 
+private struct StubCardRepository: CardRepository {
+    let cards: [Card]
+
+    func fetchCards() async throws -> [Card] {
+        cards
+    }
 }

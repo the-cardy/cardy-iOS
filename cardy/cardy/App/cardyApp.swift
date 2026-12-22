@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct cardyApp: App {
+    private let cardRepository = LocalCardRepository(cards: [])
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView(cardRepository: cardRepository)
         }
     }
+}
+
+#Preview {
+    RootView(cardRepository: LocalCardRepository(cards: []))
 }
