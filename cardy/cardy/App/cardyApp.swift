@@ -9,7 +9,7 @@ import SwiftUI
 
 @main
 struct cardyApp: App {
-    private let cardRepository = LocalCardRepository(cards: [])
+    private let cardRepository = LocalCardRepository(bundle: .main)
 
     var body: some Scene {
         WindowGroup {
@@ -19,5 +19,5 @@ struct cardyApp: App {
 }
 
 #Preview {
-    RootView(cardRepository: LocalCardRepository(cards: []))
+    RootView(cardRepository: LocalCardRepository(bundle: .main))
 }

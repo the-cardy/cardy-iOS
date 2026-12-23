@@ -1,0 +1,48 @@
+{
+  "cards": [
+    {
+      "id": "fixture-1",
+      "name": "테스트 카드 A",
+      "issuer": {
+        "id": "fixture-issuer",
+        "name": "테스트 카드사"
+      },
+      "benefits": [
+        {
+          "id": "fixture-benefit-1",
+          "category": "카페",
+          "title": "테스트 할인",
+          "eligibleMerchants": ["테스트 가맹점"],
+          "conditions": "테스트 조건",
+          "sourceURL": "https://example.com/fixture",
+          "verifiedOn": "2026-12-23"
+        },
+        {
+          "id": "fixture-benefit-2",
+          "category": "교통",
+          "title": "테스트 적립",
+          "sourceURL": "https://example.com/fixture",
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "fixture-2",
+      "name": "테스트 카드 B",
+      "issuer": {
+        "id": "fixture-issuer",
+        "name": "테스트 카드사"
+      },
+      "benefits": []
+    },
+    {
+      "id": "fixture-3",
+      "name": "테스트 카드 C",
+      "issuer": {
+        "id": "fixture-issuer",
+        "name": "테스트 카드사"
+      },
+      "benefits": []
+    }
+  ]
+}

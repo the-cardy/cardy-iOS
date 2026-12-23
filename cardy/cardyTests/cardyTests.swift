@@ -11,7 +11,14 @@ import Testing
 struct cardyTests {
     @MainActor
     @Test func addCardLoadsCardsFromInjectedRepository() async {
-        let expected = [Card(id: "fixture-1", name: "테스트 카드")]
+        let expected = [
+            Card(
+                id: "fixture-1",
+                name: "테스트 카드",
+                issuer: .init(id: "fixture-issuer", name: "테스트 카드사"),
+                benefits: []
+            )
+        ]
         let viewModel = AddCardViewModel(cardRepository: StubCardRepository(cards: expected))
 
         await viewModel.loadCards()

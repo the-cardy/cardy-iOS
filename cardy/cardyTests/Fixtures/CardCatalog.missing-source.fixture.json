@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "id": "fixture-1",
+      "name": "테스트 카드",
+      "issuer": {
+        "id": "fixture-issuer",
+        "name": "테스트 카드사"
+      },
+      "benefits": [
+        {
+          "id": "fixture-benefit",
+          "category": "카페",
+          "title": "테스트 혜택",
+          "verifiedOn": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}
