@@ -28,7 +28,7 @@ cardy/
 
 `Presentation → Domain`과 `Data → Domain`으로 의존성을 둡니다. ViewModel은 Domain의 Repository 프로토콜을 생성자로 받고, `App`이 실제 구현체를 연결합니다. 첫 MVP에서는 이 경로로 직접 조회하며, 복잡한 비즈니스 규칙이 생기면 UseCase를 도입합니다.
 
-카탈로그는 앱 번들의 `Resources/CardCatalog.json`에서 읽습니다. PM 자료가 준비되기 전까지 빈 목록을 유지합니다. 등록한 카드는 `UserDefaults`에 ID 배열로 저장하며, 등록 순서와 중복 처리를 Repository에서 관리합니다. 합성 데이터는 `cardyTests/Fixtures/`에 둡니다.
+카탈로그는 앱 번들의 `Resources/CardCatalog.json`에서 읽습니다. 1차 MVP용 카드와 혜택을 포함합니다. 등록한 카드는 `UserDefaults`에 ID 배열로 저장하며, 등록 순서와 중복 처리를 Repository에서 관리합니다. 합성 데이터는 `cardyTests/Fixtures/`에 둡니다.
 
 ## Git 컨벤션
 

@@ -24,7 +24,7 @@ Presentation ──→ Domain ←── Data
 2. [RootView.swift](../cardy/cardy/Presentation/Root/RootView.swift)는 그 값을 `any CardRepository`로 받아 둡니다. 루트의 `NavigationStack`에서 **내 카드 추가** 링크를 누르면, 같은 Repository를 생성자로 주입해 `AddCardViewModel`을 만들고 화면에 전달합니다. 복귀는 SwiftUI 기본 뒤로 가기 동작을 따릅니다.
 3. [AddCardView.swift](../cardy/cardy/Presentation/AddCard/AddCardView.swift)는 받은 ViewModel을 `@State`로 유지하고, 화면이 나타날 때 `.task`에서 `loadCards()`를 호출합니다.
 4. [AddCardViewModel.swift](../cardy/cardy/Presentation/AddCard/AddCardViewModel.swift)는 Domain의 [CardRepository](../cardy/cardy/Domain/Repositories/CardRepository.swift)에 `fetchCards()`를 요청합니다. 성공하면 조회 결과를 `cards`에 저장하고, 실패하면 `loadFailed`를 갱신합니다. 화면 작업이 취소되면 결과를 상태에 반영하지 않습니다.
-5. 런타임에는 App에서 주입한 [LocalCardRepository](../cardy/cardy/Data/Repositories/LocalCardRepository.swift)가 [CardCatalog.json](../cardy/cardy/Resources/CardCatalog.json)을 읽고 Domain의 [Card](../cardy/cardy/Domain/Models/Card.swift) 배열로 디코딩합니다. 현재 출시용 JSON은 PM 자료를 기다리는 빈 카탈로그이고, 화면은 제목과 조회 실패 상태를 표시하는 뼈대입니다.
+5. 런타임에는 App에서 주입한 [LocalCardRepository](../cardy/cardy/Data/Repositories/LocalCardRepository.swift)가 1차 MVP 데이터가 담긴 [CardCatalog.json](../cardy/cardy/Resources/CardCatalog.json)을 읽고 Domain의 [Card](../cardy/cardy/Domain/Models/Card.swift) 배열로 디코딩합니다. 카드 추가 화면은 제목과 조회 실패 상태를 표시하는 뼈대입니다.
 
 ## 등록 저장을 연결할 위치
 
