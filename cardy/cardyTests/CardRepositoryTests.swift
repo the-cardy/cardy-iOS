@@ -53,7 +53,12 @@ struct CardRepositoryTests {
     @Test func appBundleLoadsCatalogWithoutTestFixtures() async throws {
         let repository = LocalCardRepository(bundle: .main)
 
-        _ = try await repository.fetchCards()
+        let cards = try await repository.fetchCards()
+        let benefits = cards.flatMap(\.benefits)
+
+        #expect(cards.map(\.id) == ["SH-001", "WR-001", "KB-001", "SH-002"])
+        #expect(cards.map { $0.benefits.count } == [5, 5, 11, 6])
+        #expect(Set(benefits.map(\.id)).count == benefits.count)
         #expect(Bundle.main.url(forResource: "CardCatalog.fixture", withExtension: "json") == nil)
         #expect(Bundle.main.url(forResource: "CardCatalog.missing-source.fixture", withExtension: "json") == nil)
     }
