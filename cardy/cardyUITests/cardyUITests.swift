@@ -33,7 +33,7 @@ final class cardyUITests: XCTestCase {
         addCardButton.tap()
 
         XCTAssertTrue(app.staticTexts["추가할 카드를 골라 주세요"].waitForExistence(timeout: 5))
-        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        app.buttons["뒤로가기"].tap()
 
         XCTAssertTrue(addCardButton.waitForExistence(timeout: 5))
     }
@@ -53,7 +53,7 @@ final class cardyUITests: XCTestCase {
         app.buttons["내 카드 추가"].tap()
 
         XCTAssertTrue(app.staticTexts["추가할 카드를 골라 주세요"].waitForExistence(timeout: 5))
-        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        app.buttons["뒤로가기"].tap()
 
         XCTAssertTrue(myCardsTitle.waitForExistence(timeout: 5))
     }
@@ -182,6 +182,10 @@ final class cardyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["지난달 실적이 30만원 이상이면 받을 수 있어요"].exists)
         XCTAssertTrue(app.staticTexts["이 카드의 혜택"].exists)
         capture(app, name: "Card detail — Mr.Life")
+        app.buttons["뒤로가기"].tap()
+        XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
+        mrLife.tap()
+        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
 
         let removeCard = app.buttons["이 카드 삭제하기"]
         let confirmation = app.staticTexts["내 카드에서 삭제할까요?"]
@@ -212,7 +216,7 @@ final class cardyUITests: XCTestCase {
         app.buttons["삭제"].tap()
 
         XCTAssertTrue(addNori.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.navigationBars.buttons.firstMatch.exists)
+        XCTAssertFalse(app.buttons["뒤로가기"].exists)
         let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.56))
         let center = app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.56))
         edge.press(forDuration: 0.05, thenDragTo: center)

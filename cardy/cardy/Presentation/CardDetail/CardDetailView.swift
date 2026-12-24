@@ -27,10 +27,7 @@ struct CardDetailView: View {
             }
         }
         .background(Color(.appCanvas).ignoresSafeArea())
-        .navigationTitle("카드 혜택")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
-        .toolbarBackground(Color(.appCanvas), for: .navigationBar)
+        .modifier(TopNavigationBar(title: "카드 혜택"))
     }
 
     private var benefits: some View {

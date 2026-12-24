@@ -67,7 +67,7 @@ struct RootView: View {
                 switch destination {
                 case .addCard:
                     addCardView
-                        .toolbar(.visible, for: .navigationBar)
+                        .modifier(TopNavigationBar())
                 case .cardDetail(let card):
                     CardDetailView(card: card, onRequestRemoval: { cardAwaitingRemoval = card })
                 }

@@ -45,8 +45,6 @@ struct AddCardView: View {
                 registerButton
             }
         }
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color(.appCanvas), for: .navigationBar)
         .task(id: readAttempt) {
             await viewModel.loadCards()
         }
