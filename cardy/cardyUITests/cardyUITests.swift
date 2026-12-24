@@ -39,6 +39,26 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
+    func testCanStartWithOnboardingWhenCardsAreAlreadyRegistered() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-registeredCardIDs", "(SH-001)"]
+        app.launchEnvironment["CARDY_SHOW_ONBOARDING"] = "1"
+        app.launch()
+
+        let addCard = app.buttons["내 카드 추가하기"]
+        XCTAssertTrue(addCard.waitForExistence(timeout: 5))
+        addCard.tap()
+        let registeredCard = app.descendants(matching: .any)
+            .matching(identifier: "registered-card-row-SH-001").firstMatch
+        XCTAssertTrue(registeredCard.waitForExistence(timeout: 5))
+
+        app.terminate()
+        app.launchEnvironment.removeValue(forKey: "CARDY_SHOW_ONBOARDING")
+        app.launch()
+        XCTAssertTrue(app.buttons["my-card-SH-001"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testStartsWithMyCardsAndReturnsFromAddCard() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-registeredCardIDs", "(KB-001, SH-001)"]

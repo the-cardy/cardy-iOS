@@ -24,11 +24,20 @@ struct cardyApp: App {
         registeredCardRepository = UserDefaultsRegisteredCardRepository()
     }
 
+    private var showsOnboardingOnLaunch: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["CARDY_SHOW_ONBOARDING"] == "1"
+        #else
+        false
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView(
                 cardRepository: cardRepository,
-                registeredCardRepository: registeredCardRepository
+                registeredCardRepository: registeredCardRepository,
+                showsOnboardingOnLaunch: showsOnboardingOnLaunch
             )
         }
     }
