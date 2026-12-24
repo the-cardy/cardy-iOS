@@ -43,13 +43,13 @@
 
 ## 현재 코드와 구현 순서
 
-현재는 [cardyApp.swift](../cardy/cardy/App/cardyApp.swift)에서 카탈로그 Repository를 주입하고, [RootView.swift](../cardy/cardy/Presentation/Root/RootView.swift)의 임시 링크로 카드 추가 화면을 엽니다. 화면은 카탈로그 조회를 호출하며 제목과 오류 상태를 표시합니다. 등록 ID 조회·중복 방지·순서 보존 저장은 구현돼 있고 앱 화면 연결과 삭제는 남아 있습니다.
+현재는 [cardyApp.swift](../cardy/cardy/App/cardyApp.swift)에서 카탈로그 Repository를 주입하고, [RootView.swift](../cardy/cardy/Presentation/Root/View/RootView.swift)의 임시 링크로 카드 추가 화면을 엽니다. 화면은 카탈로그 조회를 호출하며 제목과 오류 상태를 표시합니다. 등록 ID 조회·중복 방지·순서 보존 저장은 구현돼 있고 앱 화면 연결과 삭제는 남아 있습니다.
 
 | 순서 | 변경할 코드와 이유 | 완료 기준 |
 | --- | --- | --- |
 | 1. 데이터 연결 | [Card.swift](../cardy/cardy/Domain/Models/Card.swift)에 카탈로그에 이미 있는 검색·표시 필드를 노출하고, `cardyApp`에서 [등록 Repository 구현체](../cardy/cardy/Data/Repositories/UserDefaultsRegisteredCardRepository.swift)를 조립합니다. 이후 화면들이 동일한 카탈로그와 등록 데이터를 사용합니다. | 카드 4종·혜택 27개와 검색어, 대표 혜택, 조건 문구를 읽을 수 있습니다. 기존 fixture와 저장된 ID도 계속 읽힙니다. |
 | 2. 시작 화면과 저장 후 이동 | `RootView`의 `NavigationStack`에서 온보딩과 내 카드 목록을 연결합니다. 저장된 ID와 카탈로그를 연결해 목록을 만들고, 최초 등록 성공 시 목록을 루트로 전환할 경로를 둡니다. | 등록 0장·1장 이상·읽기 실패를 구분합니다. 등록 후 재실행하면 목록에서 시작하고, 목록에서 +를 눌러 추가 화면에 갔다가 돌아올 수 있습니다. |
-| 3. 검색·복수 등록 | [AddCardView.swift](../cardy/cardy/Presentation/AddCard/AddCardView.swift)와 [AddCardViewModel.swift](../cardy/cardy/Presentation/AddCard/AddCardViewModel.swift)에 검색, 선택, 등록 상태와 저장을 연결합니다. ViewModel이 검색 전 화면 순서로 ID를 만들고, Repository는 받은 순서로 중복 없이 저장합니다. | Figma 정책의 검색 예시가 맞고, 검색 중에도 선택이 유지됩니다. 복수 등록 순서가 맞으며, 모두 추가한 상태에서 검색할 수 있습니다. |
+| 3. 검색·복수 등록 | [AddCardView.swift](../cardy/cardy/Presentation/AddCard/View/AddCardView.swift)와 [AddCardViewModel.swift](../cardy/cardy/Presentation/AddCard/ViewModel/AddCardViewModel.swift)에 검색, 선택, 등록 상태와 저장을 연결합니다. ViewModel이 검색 전 화면 순서로 ID를 만들고, Repository는 받은 순서로 중복 없이 저장합니다. | Figma 정책의 검색 예시가 맞고, 검색 중에도 선택이 유지됩니다. 복수 등록 순서가 맞으며, 모두 추가한 상태에서 검색할 수 있습니다. |
 | 4. 상세·삭제·약관 | 상세 화면을 연결하고 [RegisteredCardRepository.swift](../cardy/cardy/Domain/Repositories/RegisteredCardRepository.swift)와 구현체에 ID 삭제를 추가합니다. 삭제 성공 후 목록을 갱신하거나, 마지막 카드였다면 추가 화면을 루트로 전환합니다. 온보딩과 목록의 약관 링크를 앱 안에서 엽니다. | 카드별 조건과 줄바꿈이 카탈로그와 일치합니다. 삭제 취소, 재실행 후 삭제 반영, 다시 추가, 마지막 삭제 후 뒤로 가기 제한, 약관을 닫은 뒤 화면 복귀를 확인합니다. |
 
 최종 검증은 **첫 실행 → 여러 장 검색·등록 → 재실행 → 목록에서 추가 → 상세 → 마지막 카드까지 삭제 → 재등록** 흐름으로 진행합니다. 기존 Repository 테스트의 카탈로그·등록 순서·중복 방지 검증을 유지하고, 화면 흐름은 iOS 시뮬레이터에서 확인합니다.
