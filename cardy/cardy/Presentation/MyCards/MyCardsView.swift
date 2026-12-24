@@ -11,6 +11,7 @@ struct MyCardsView: View {
     let cards: [Card]
     let onAddCard: () -> Void
     let onOpenCard: (Card) -> Void
+    let onOpenLegalPage: (ExternalURLHandler.LegalPage) -> Void
 
     var body: some View {
         ScrollView {
@@ -64,8 +65,8 @@ struct MyCardsView: View {
 
     private var legalLinks: some View {
         HStack(spacing: 20) {
-            LegalTextLink(title: "개인정보처리방침", destination: ExternalURLHandler.privacyPolicyURL)
-            LegalTextLink(title: "이용약관", destination: ExternalURLHandler.termsURL)
+            LegalTextLink(page: .privacyPolicy, onOpen: onOpenLegalPage)
+            LegalTextLink(page: .terms, onOpen: onOpenLegalPage)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)

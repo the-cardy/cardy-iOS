@@ -241,13 +241,12 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
-    func testOpensLegalLinksInBrowser() {
+    func testOpensLegalLinksInApp() {
         let app = XCUIApplication()
-        let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         app.launchArguments = ["-registeredCardIDs", "()"]
         app.launch()
 
-        openLegalLink("이용약관", in: app, browser: browser)
+        openLegalLink("이용약관", in: app)
         XCTAssertTrue(app.buttons["내 카드 추가하기"].isHittable)
 
         app.terminate()
@@ -255,19 +254,20 @@ final class cardyUITests: XCTestCase {
         app.launch()
 
         for title in ["개인정보처리방침", "이용약관"] {
-            openLegalLink(title, in: app, browser: browser)
+            openLegalLink(title, in: app)
             XCTAssertTrue(app.staticTexts["내 카드"].waitForExistence(timeout: 5))
         }
     }
 
     @MainActor
-    private func openLegalLink(_ title: String, in app: XCUIApplication, browser: XCUIApplication) {
-        let link = app.links[title]
-        let element = link.exists ? link : app.buttons[title]
-        XCTAssertTrue(element.waitForExistence(timeout: 5))
-        element.tap()
-        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 10))
-        app.activate()
+    private func openLegalLink(_ title: String, in app: XCUIApplication) {
+        let link = app.buttons[title]
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.tap()
+        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.state, .runningForeground)
+        app.buttons["뒤로가기"].tap()
     }
 
     @MainActor

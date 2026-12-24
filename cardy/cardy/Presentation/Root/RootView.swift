@@ -11,6 +11,7 @@ struct RootView: View {
     private enum Destination: Hashable {
         case addCard
         case cardDetail(Card)
+        case legalPage(ExternalURLHandler.LegalPage)
     }
 
     private let cardRepository: any CardRepository
@@ -42,12 +43,13 @@ struct RootView: View {
                 case .checkingRegistration:
                     Color.clear
                 case .onboarding:
-                    OnboardingView(onAddCard: openAddCard)
+                    OnboardingView(onAddCard: openAddCard, onOpenLegalPage: openLegalPage)
                 case .myCards(let cards):
                     MyCardsView(
                         cards: cards,
                         onAddCard: openAddCard,
-                        onOpenCard: { path.append(.cardDetail($0)) }
+                        onOpenCard: { path.append(.cardDetail($0)) },
+                        onOpenLegalPage: openLegalPage
                     )
                 case .addCard:
                     addCardView
@@ -70,6 +72,8 @@ struct RootView: View {
                         .modifier(TopNavigationBar())
                 case .cardDetail(let card):
                     CardDetailView(card: card, onRequestRemoval: { cardAwaitingRemoval = card })
+                case .legalPage(let page):
+                    LegalWebView(page: page)
                 }
             }
         }
@@ -103,6 +107,10 @@ struct RootView: View {
                 path.removeAll()
             }
         )
+    }
+
+    private func openLegalPage(_ page: ExternalURLHandler.LegalPage) {
+        path.append(.legalPage(page))
     }
 
     private func openAddCard() {

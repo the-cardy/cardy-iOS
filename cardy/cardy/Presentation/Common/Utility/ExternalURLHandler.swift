@@ -8,6 +8,19 @@
 import Foundation
 
 enum ExternalURLHandler {
-    static let privacyPolicyURL = URL(string: "https://jwnnoh.notion.site/cardy-e72d26d728d748519653eab338531923")!
-    static let termsURL = URL(string: "https://jwnnoh.notion.site/cardy-bcf59f58ad754be6a140f35767c9d678")!
+    enum LegalPage: String {
+        case privacyPolicy = "개인정보처리방침"
+        case terms = "이용약관"
+
+        var title: String { rawValue }
+
+        var url: URL {
+            switch self {
+            case .privacyPolicy:
+                URL(string: "https://jwnnoh.notion.site/cardy-e72d26d728d748519653eab338531923")!
+            case .terms:
+                URL(string: "https://jwnnoh.notion.site/cardy-bcf59f58ad754be6a140f35767c9d678")!
+            }
+        }
+    }
 }

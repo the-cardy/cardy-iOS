@@ -9,6 +9,7 @@ import SwiftUI
 
 struct OnboardingView: View {
     let onAddCard: () -> Void
+    let onOpenLegalPage: (ExternalURLHandler.LegalPage) -> Void
 
     var body: some View {
         GeometryReader { geometry in
@@ -53,7 +54,7 @@ struct OnboardingView: View {
             VStack(spacing: 14) {
                 HStack(spacing: 0) {
                     Text("시작하면 ")
-                    LegalTextLink(title: "이용약관", destination: ExternalURLHandler.termsURL)
+                    LegalTextLink(page: .terms, onOpen: onOpenLegalPage)
                     Text("에 동의하게 돼요")
                 }
                 .font(.system(size: 12))
