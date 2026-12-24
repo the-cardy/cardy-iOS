@@ -2,23 +2,119 @@ import SwiftUI
 
 struct AddCardView: View {
     @State private var viewModel: AddCardViewModel
+    @State private var readAttempt = 0
+    @FocusState private var isSearchFocused: Bool
 
     init(viewModel: AddCardViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
 
     var body: some View {
-        Group {
-            if viewModel.loadFailed {
-                Text("카드를 불러오지 못했어요.")
-            } else {
-                Color.clear
+        @Bindable var viewModel = viewModel
+
+        GeometryReader { geometry in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("추가할 카드를 골라 주세요")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(Color(.appText))
+                        .accessibilityAddTraits(.isHeader)
+
+                    searchField(query: $viewModel.searchQuery)
+                    results
+                }
+                .padding(.horizontal, 22)
+                .padding(.top, 4)
+                .padding(.bottom, 12)
+                .frame(minHeight: geometry.size.height, alignment: .top)
+                .background {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { isSearchFocused = false }
+                }
             }
+            .scrollDismissesKeyboard(.interactively)
         }
+        .background(Color(.appCanvas).ignoresSafeArea())
         .navigationTitle("내 카드 추가")
         .navigationBarTitleDisplayMode(.inline)
-        .task {
+        .toolbarBackground(Color(.appCanvas), for: .navigationBar)
+        .task(id: readAttempt) {
             await viewModel.loadCards()
+        }
+    }
+
+    private func searchField(query: Binding<String>) -> some View {
+        HStack(spacing: 8) {
+            TextField(
+                "카드사나 카드 이름 검색",
+                text: query,
+                prompt: Text("카드사나 카드 이름 검색").foregroundStyle(Color(.appMutedText))
+            )
+            .font(.system(size: 14))
+            .foregroundStyle(Color.accentColor)
+            .focused($isSearchFocused)
+            .submitLabel(.search)
+            .onSubmit { isSearchFocused = false }
+            .disabled(viewModel.loadFailed)
+
+            if !viewModel.searchQuery.isEmpty {
+                Button {
+                    viewModel.searchQuery = ""
+                } label: {
+                    Image(.cardSearchClear)
+                        .renderingMode(.template)
+                        .resizable()
+                        .frame(width: 17, height: 17)
+                        .foregroundStyle(Color(.appMutedText))
+                        .frame(width: 38, height: 41)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("검색어 지우기")
+            }
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 3)
+        .frame(minHeight: 41)
+        .background(Color(.appSurface), in: RoundedRectangle(cornerRadius: 10))
+    }
+
+    @ViewBuilder
+    private var results: some View {
+        let visibleCards = viewModel.visibleCards
+
+        if viewModel.loadFailed {
+            VStack(spacing: 12) {
+                Text("다시 시도해 주세요")
+                    .foregroundStyle(Color(.appSecondaryText))
+                Button("다시 시도") {
+                    readAttempt += 1
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 100)
+        } else if visibleCards.isEmpty && !viewModel.cards.isEmpty {
+            Text("검색 결과가 없어요")
+                .font(.system(size: 15))
+                .foregroundStyle(Color(.appSecondaryText))
+                .frame(maxWidth: .infinity)
+                .padding(.top, 100)
+                .onTapGesture { isSearchFocused = false }
+        } else if !viewModel.cards.isEmpty {
+            VStack(spacing: 10) {
+                ForEach(visibleCards, id: \.id) { card in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(card.name)
+                            .foregroundStyle(Color(.appText))
+                        Text(card.issuer.name)
+                            .font(.caption)
+                            .foregroundStyle(Color(.appSecondaryText))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 8)
+                }
+            }
         }
     }
 }
