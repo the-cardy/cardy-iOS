@@ -28,6 +28,41 @@ struct RootViewModelTests {
         #expect(try await repository.fetchRegisteredCardIDs() == ["missing-card"])
     }
 
+    @Test func removingCardsPreservesOrderAndOpensAddCardAfterLastRemoval() async throws {
+        let suite = "cardyTests.removal.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let repository = UserDefaultsRegisteredCardRepository(defaults: defaults)
+        let catalog = LocalCardRepository(bundle: .main)
+        let cards = try await catalog.fetchCards()
+        let mrLife = try #require(cards.first { $0.id == "SH-001" })
+        let nori = try #require(cards.first { $0.id == "KB-001" })
+        let sol = try #require(cards.first { $0.id == "SH-002" })
+        try await repository.registerCards(ids: [sol.id, mrLife.id, nori.id])
+        let viewModel = RootViewModel(cardRepository: catalog, registeredCardRepository: repository)
+        await viewModel.loadStartScreen()
+
+        defaults.set("invalid", forKey: "registeredCardIDs")
+        await #expect(throws: (any Error).self) {
+            try await viewModel.removeCard(mrLife)
+        }
+        #expect(viewModel.screen == .myCards([sol, mrLife, nori]))
+        defaults.set([sol.id, mrLife.id, nori.id], forKey: "registeredCardIDs")
+
+        try await viewModel.removeCard(mrLife)
+        #expect(viewModel.screen == .myCards([sol, nori]))
+        #expect(try await repository.fetchRegisteredCardIDs() == [sol.id, nori.id])
+
+        try await viewModel.removeCard(sol)
+        try await viewModel.removeCard(nori)
+        #expect(viewModel.screen == .addCard)
+        #expect(try await repository.fetchRegisteredCardIDs().isEmpty)
+
+        let relaunched = RootViewModel(cardRepository: catalog, registeredCardRepository: repository)
+        await relaunched.loadStartScreen()
+        #expect(relaunched.screen == .onboarding)
+    }
+
     @Test func retriesFailedReadAndShowsCardsInStoredOrder() async throws {
         let suiteName = "cardyTests.root.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))

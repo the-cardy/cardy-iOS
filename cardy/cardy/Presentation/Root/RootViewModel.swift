@@ -55,6 +55,13 @@ final class RootViewModel {
         screen = .myCards(cards)
     }
 
+    func removeCard(_ card: Card) async throws {
+        let catalog = try await cardRepository.fetchCards()
+        let remainingIDs = try await registeredCardRepository.removeCard(id: card.id)
+        let cards = registeredCards(ids: remainingIDs, catalog: catalog)
+        screen = cards.isEmpty ? .addCard : .myCards(cards)
+    }
+
     private func registeredCards(ids: [String], catalog: [Card]) -> [Card] {
         ids.compactMap { id in catalog.first { $0.id == id } }
     }

@@ -19,6 +19,10 @@ struct RootView: View {
     @State private var viewModel: RootViewModel
     @State private var path: [Destination] = []
     @State private var readAttempt = 0
+    @State private var cardAwaitingRemoval: Card?
+    @State private var isRemovingCard = false
+    @State private var showRemovalError = false
+
     init(
         cardRepository: any CardRepository,
         registeredCardRepository: any RegisteredCardRepository
@@ -65,9 +69,23 @@ struct RootView: View {
                     addCardView
                         .toolbar(.visible, for: .navigationBar)
                 case .cardDetail(let card):
-                    CardDetailView(card: card)
+                    CardDetailView(card: card, onRequestRemoval: { cardAwaitingRemoval = card })
                 }
             }
+        }
+        .allowsHitTesting(cardAwaitingRemoval == nil)
+        .accessibilityHidden(cardAwaitingRemoval != nil)
+        .overlay {
+            if let cardAwaitingRemoval {
+                CardRemovalConfirmation(
+                    isRemoving: isRemovingCard,
+                    onCancel: { self.cardAwaitingRemoval = nil },
+                    onRemove: { removeCard(cardAwaitingRemoval) }
+                )
+            }
+        }
+        .alert("다시 시도해 주세요", isPresented: $showRemovalError) {
+            Button("확인", role: .cancel) {}
         }
         .task(id: readAttempt) {
             await viewModel.loadStartScreen()
@@ -89,5 +107,22 @@ struct RootView: View {
 
     private func openAddCard() {
         path.append(.addCard)
+    }
+
+    private func removeCard(_ card: Card) {
+        guard !isRemovingCard else { return }
+        isRemovingCard = true
+        Task {
+            defer {
+                isRemovingCard = false
+                cardAwaitingRemoval = nil
+            }
+            do {
+                try await viewModel.removeCard(card)
+                path.removeAll()
+            } catch {
+                showRemovalError = true
+            }
+        }
     }
 }

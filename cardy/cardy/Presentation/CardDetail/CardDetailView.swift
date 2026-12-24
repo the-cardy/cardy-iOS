@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CardDetailView: View {
     let card: Card
+    let onRequestRemoval: () -> Void
 
     var body: some View {
         GeometryReader { geometry in
@@ -17,6 +18,7 @@ struct CardDetailView: View {
                     cardHeader
                     benefits
                     Spacer(minLength: 0)
+                    removeButton
                 }
                 .foregroundStyle(Color(.appText))
                 .padding(.horizontal, 22)
@@ -51,6 +53,20 @@ struct CardDetailView: View {
                     .lineSpacing(4)
             }
         }
+    }
+
+    private var removeButton: some View {
+        Button(action: onRequestRemoval) {
+            Text("이 카드 삭제하기")
+                .font(.system(size: 12))
+                .underline()
+                .foregroundStyle(Color(.appSecondaryText))
+                .padding(.horizontal, 8)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
     }
 
     private var cardHeader: some View {

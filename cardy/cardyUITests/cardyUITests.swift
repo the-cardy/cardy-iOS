@@ -154,6 +154,82 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
+    func testCardDetailRemovalAndAddingAgainAfterLastCard() {
+        let app = appWithIsolatedRegistration()
+        app.launch()
+        XCTAssertTrue(app.buttons["내 카드 추가하기"].waitForExistence(timeout: 5))
+        capture(app, name: "MVP — onboarding")
+        app.buttons["내 카드 추가하기"].tap()
+        let addMrLife = app.buttons["add-card-row-SH-001"]
+        let addNori = app.buttons["add-card-row-KB-001"]
+        XCTAssertTrue(addMrLife.waitForExistence(timeout: 5))
+        capture(app, name: "MVP — add cards")
+        addNori.tap()
+        addMrLife.tap()
+        app.buttons["2장 추가하기"].tap()
+        assertAddedCards(app)
+
+        app.terminate()
+        app.launch()
+        let mrLife = app.buttons["my-card-SH-001"]
+        XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
+        assertAddedCards(app)
+        capture(app, name: "MVP — my cards after relaunch")
+        mrLife.tap()
+
+        let detailBar = app.navigationBars["카드 혜택"]
+        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["지난달 실적이 30만원 이상이면 받을 수 있어요"].exists)
+        XCTAssertTrue(app.staticTexts["이 카드의 혜택"].exists)
+        capture(app, name: "Card detail — Mr.Life")
+
+        let removeCard = app.buttons["이 카드 삭제하기"]
+        let confirmation = app.staticTexts["내 카드에서 삭제할까요?"]
+        removeCard.tap()
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        capture(app, name: "Card detail — removal confirmation")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.24)).tap()
+        XCTAssertTrue(confirmation.exists)
+        app.buttons["취소"].tap()
+        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        XCTAssertFalse(confirmation.exists)
+
+        removeCard.tap()
+        app.buttons["삭제"].tap()
+        let nori = app.buttons["my-card-KB-001"]
+        XCTAssertTrue(nori.waitForExistence(timeout: 5))
+        XCTAssertFalse(mrLife.exists)
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(nori.waitForExistence(timeout: 5))
+        XCTAssertFalse(mrLife.exists)
+        nori.tap()
+        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        app.swipeUp()
+        XCTAssertTrue(app.staticTexts["KB Pay 결제 2% 추가 할인"].isHittable)
+        removeCard.tap()
+        app.buttons["삭제"].tap()
+
+        XCTAssertTrue(addNori.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.navigationBars.buttons.firstMatch.exists)
+        let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.56))
+        let center = app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.56))
+        edge.press(forDuration: 0.05, thenDragTo: center)
+        XCTAssertTrue(addNori.exists)
+        capture(app, name: "Card add — after removing the last card")
+        addNori.tap()
+        app.buttons["1장 추가하기"].tap()
+        XCTAssertTrue(nori.waitForExistence(timeout: 5))
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(nori.waitForExistence(timeout: 5))
+        XCTAssertFalse(mrLife.exists)
+        XCTAssertFalse(app.buttons["내 카드 추가하기"].exists)
+    }
+
+    @MainActor
     private func appWithIsolatedRegistration() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["CARDY_UI_TEST_DEFAULTS_SUITE"] = "cardyUITests.\(UUID().uuidString)"
