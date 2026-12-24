@@ -16,7 +16,13 @@ struct cardyTests {
                 id: "fixture-1",
                 name: "테스트 카드",
                 issuer: .init(id: "fixture-issuer", name: "테스트 카드사"),
-                benefits: []
+                issuerSearchNames: nil,
+                type: nil,
+                baseline: nil,
+                limitBasis: nil,
+                summary: nil,
+                benefits: [],
+                notice: nil
             )
         ]
         let viewModel = AddCardViewModel(cardRepository: StubCardRepository(cards: expected))
