@@ -10,18 +10,25 @@ import SwiftUI
 struct MyCardsView: View {
     let cards: [Card]
     let onAddCard: () -> Void
+    let onOpenCard: (Card) -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
 
-                Text("카드 \(cards.count)장")
+                Text("카드 \(cards.count)장 · 누르면 혜택을 볼 수 있어요")
                     .font(.system(size: 13))
                     .foregroundStyle(Color(.appSecondaryText))
 
                 ForEach(cards, id: \.id) { card in
-                    MyCardRow(card: card)
+                    Button {
+                        onOpenCard(card)
+                    } label: {
+                        MyCardRow(card: card)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("my-card-\(card.id)")
                 }
             }
             .padding(.horizontal, 22)

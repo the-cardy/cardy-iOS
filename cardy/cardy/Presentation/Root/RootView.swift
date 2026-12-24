@@ -10,6 +10,7 @@ import SwiftUI
 struct RootView: View {
     private enum Destination: Hashable {
         case addCard
+        case cardDetail(Card)
     }
 
     private let cardRepository: any CardRepository
@@ -41,7 +42,8 @@ struct RootView: View {
                 case .myCards(let cards):
                     MyCardsView(
                         cards: cards,
-                        onAddCard: openAddCard
+                        onAddCard: openAddCard,
+                        onOpenCard: { path.append(.cardDetail($0)) }
                     )
                 case .addCard:
                     addCardView
@@ -62,6 +64,8 @@ struct RootView: View {
                 case .addCard:
                     addCardView
                         .toolbar(.visible, for: .navigationBar)
+                case .cardDetail(let card):
+                    CardDetailView(card: card)
                 }
             }
         }
