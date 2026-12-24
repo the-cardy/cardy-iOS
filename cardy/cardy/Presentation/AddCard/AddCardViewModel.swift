@@ -11,6 +11,7 @@ final class AddCardViewModel {
     private(set) var registeredIDs: Set<String> = []
     private(set) var selectedIDs: Set<String> = []
     private(set) var loadFailed = false
+    private(set) var isSaving = false
 
     private var availableCards: [Card] {
         cards.filter { !registeredIDs.contains($0.id) }
@@ -63,9 +64,25 @@ final class AddCardViewModel {
     }
 
     func toggleSelection(for card: Card) {
-        guard !registeredIDs.contains(card.id) else { return }
+        guard !isSaving, !registeredIDs.contains(card.id) else { return }
         if !selectedIDs.insert(card.id).inserted {
             selectedIDs.remove(card.id)
+        }
+    }
+
+    func saveSelection() async throws -> [Card]? {
+        guard !isSaving else { return nil }
+        let idsToSave = availableCards.filter { selectedIDs.contains($0.id) }.map(\.id)
+        guard !idsToSave.isEmpty else { return nil }
+
+        isSaving = true
+        defer { isSaving = false }
+
+        let savedIDs = try await registeredCardRepository.registerCards(ids: idsToSave)
+        registeredIDs = Set(savedIDs)
+        selectedIDs.removeAll()
+        return savedIDs.compactMap { id in
+            cards.first { $0.id == id }
         }
     }
 

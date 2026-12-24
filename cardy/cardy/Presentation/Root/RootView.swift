@@ -75,7 +75,11 @@ struct RootView: View {
             viewModel: AddCardViewModel(
                 cardRepository: cardRepository,
                 registeredCardRepository: registeredCardRepository
-            )
+            ),
+            onRegistered: { cards in
+                viewModel.showRegisteredCards(cards)
+                path.removeAll()
+            }
         )
     }
 

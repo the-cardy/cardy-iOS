@@ -3,10 +3,14 @@ import SwiftUI
 struct AddCardView: View {
     @State private var viewModel: AddCardViewModel
     @State private var readAttempt = 0
+    @State private var showSaveError = false
     @FocusState private var isSearchFocused: Bool
 
-    init(viewModel: AddCardViewModel) {
+    private let onRegistered: ([Card]) -> Void
+
+    init(viewModel: AddCardViewModel, onRegistered: @escaping ([Card]) -> Void) {
         _viewModel = State(initialValue: viewModel)
+        self.onRegistered = onRegistered
     }
 
     var body: some View {
@@ -36,10 +40,18 @@ struct AddCardView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .background(Color(.appCanvas).ignoresSafeArea())
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if showsRegisterButton {
+                registerButton
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color(.appCanvas), for: .navigationBar)
         .task(id: readAttempt) {
             await viewModel.loadCards()
+        }
+        .alert("다시 시도해 주세요", isPresented: $showSaveError) {
+            Button("확인", role: .cancel) {}
         }
     }
 
@@ -55,7 +67,7 @@ struct AddCardView: View {
             .focused($isSearchFocused)
             .submitLabel(.search)
             .onSubmit { isSearchFocused = false }
-            .disabled(viewModel.loadFailed)
+            .disabled(viewModel.loadFailed || viewModel.isSaving)
 
             if !viewModel.searchQuery.isEmpty {
                 Button {
@@ -71,6 +83,7 @@ struct AddCardView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("검색어 지우기")
+                .disabled(viewModel.isSaving)
             }
         }
         .padding(.leading, 14)
@@ -132,6 +145,33 @@ struct AddCardView: View {
             .buttonStyle(.plain)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
             .accessibilityIdentifier("add-card-row-\(card.id)")
+            .disabled(viewModel.isSaving)
+        }
+    }
+
+    private var showsRegisterButton: Bool {
+        !isSearchFocused && !viewModel.hasRegisteredAllCards && !viewModel.loadFailed
+    }
+
+    private var registerButton: some View {
+        let count = viewModel.selectedCount
+
+        return CTAButton(count == 0 ? "추가하기" : "\(count)장 추가하기") {
+            Task { await registerSelection() }
+        }
+        .disabled(count == 0 || viewModel.isSaving)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 8)
+        .background(Color(.appCanvas))
+    }
+
+    private func registerSelection() async {
+        do {
+            if let cards = try await viewModel.saveSelection() {
+                onRegistered(cards)
+            }
+        } catch {
+            showSaveError = true
         }
     }
 }

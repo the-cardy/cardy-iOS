@@ -51,6 +51,10 @@ final class RootViewModel {
         }
     }
 
+    func showRegisteredCards(_ cards: [Card]) {
+        screen = .myCards(cards)
+    }
+
     private func registeredCards(ids: [String], catalog: [Card]) -> [Card] {
         ids.compactMap { id in catalog.first { $0.id == id } }
     }

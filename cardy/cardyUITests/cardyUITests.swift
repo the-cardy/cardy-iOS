@@ -59,6 +59,108 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
+    func testSearchSelectionAndRegistrationSurviveAppRelaunch() {
+        let app = appWithIsolatedRegistration()
+        app.launch()
+        app.buttons["내 카드 추가하기"].tap()
+
+        let kbRow = app.buttons["add-card-row-KB-001"]
+        let shRow = app.buttons["add-card-row-SH-001"]
+        XCTAssertTrue(kbRow.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["추가하기"].isEnabled)
+        capture(app, name: "Card add — initial")
+
+        kbRow.tap()
+        let search = app.textFields["카드사나 카드 이름 검색"]
+        search.tap()
+        search.typeText("missing")
+        XCTAssertTrue(app.staticTexts["검색 결과가 없어요"].exists)
+        XCTAssertFalse(app.buttons["1장 추가하기"].exists)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52)).tap()
+        XCTAssertTrue(app.buttons["1장 추가하기"].waitForExistence(timeout: 5))
+        capture(app, name: "Card add — no results")
+        app.buttons["검색어 지우기"].tap()
+        search.tap()
+        search.typeText("mr life")
+        XCTAssertTrue(shRow.exists)
+        XCTAssertFalse(kbRow.exists)
+        shRow.tap()
+
+        let register = app.buttons["2장 추가하기"]
+        XCTAssertTrue(register.waitForExistence(timeout: 5))
+        app.buttons["검색어 지우기"].tap()
+        capture(app, name: "Card add — selected")
+        register.tap()
+        assertAddedCards(app)
+
+        app.buttons["내 카드 추가"].tap()
+        let registeredMrLife = app.descendants(matching: .any)
+            .matching(identifier: "registered-card-row-SH-001").firstMatch
+        let registeredNori = app.descendants(matching: .any)
+            .matching(identifier: "registered-card-row-KB-001").firstMatch
+        XCTAssertTrue(registeredMrLife.waitForExistence(timeout: 5))
+        XCTAssertTrue(registeredNori.exists)
+        XCTAssertTrue(registeredMrLife.label.contains("추가됨"))
+        XCTAssertFalse(shRow.exists)
+        XCTAssertFalse(kbRow.exists)
+
+        registeredMrLife.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertFalse(app.buttons["추가하기"].isEnabled)
+        app.buttons["add-card-row-WR-001"].tap()
+        registeredNori.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.buttons["1장 추가하기"].exists)
+        XCTAssertFalse(app.buttons["2장 추가하기"].exists)
+        capture(app, name: "Card add — registered cards stay unselectable")
+        app.buttons["1장 추가하기"].tap()
+        XCTAssertTrue(app.buttons["my-card-WR-001"].waitForExistence(timeout: 5))
+        assertAddedCards(app)
+
+        app.terminate()
+        app.launch()
+        assertAddedCards(app)
+        XCTAssertTrue(app.buttons["my-card-WR-001"].exists)
+
+        app.buttons["내 카드 추가"].tap()
+        XCTAssertTrue(app.buttons["add-card-row-SH-002"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["add-card-row-SH-001"].exists)
+        capture(app, name: "Card add — previously registered")
+
+        app.terminate()
+        app.launchArguments = ["-registeredCardIDs", "(SH-001, WR-001, KB-001, SH-002)"]
+        app.launch()
+        app.buttons["내 카드 추가"].tap()
+        XCTAssertTrue(app.staticTexts["카드를 모두 추가했어요"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["추가하기"].exists)
+        XCTAssertTrue(app.textFields["카드사나 카드 이름 검색"].isEnabled)
+        capture(app, name: "Card add — all registered")
+    }
+
+    @MainActor
+    private func assertAddedCards(_ app: XCUIApplication) {
+        XCTAssertTrue(app.staticTexts["내 카드"].waitForExistence(timeout: 5))
+        let mrLife = app.staticTexts["신한카드 Mr.Life"]
+        let nori = app.staticTexts["노리2 체크카드(KB Pay)"]
+        XCTAssertTrue(mrLife.exists)
+        XCTAssertTrue(nori.exists)
+        XCTAssertLessThan(mrLife.frame.minY, nori.frame.minY)
+    }
+
+    @MainActor
+    private func capture(_ app: XCUIApplication, name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor
+    private func appWithIsolatedRegistration() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["CARDY_UI_TEST_DEFAULTS_SUITE"] = "cardyUITests.\(UUID().uuidString)"
+        return app
+    }
+
+    @MainActor
     func testOpensLegalLinksInBrowser() {
         let app = XCUIApplication()
         let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
