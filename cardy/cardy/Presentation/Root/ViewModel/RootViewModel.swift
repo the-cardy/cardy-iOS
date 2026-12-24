@@ -20,24 +20,17 @@ final class RootViewModel {
     private let cardRepository: any CardRepository
     private let registeredCardRepository: any RegisteredCardRepository
 
-    private let showsOnboardingOnLaunch: Bool
-
-    private(set) var screen: Screen
+    private(set) var screen = Screen.checkingRegistration
 
     init(
         cardRepository: any CardRepository,
-        registeredCardRepository: any RegisteredCardRepository,
-        showsOnboardingOnLaunch: Bool = false
+        registeredCardRepository: any RegisteredCardRepository
     ) {
         self.cardRepository = cardRepository
         self.registeredCardRepository = registeredCardRepository
-        self.showsOnboardingOnLaunch = showsOnboardingOnLaunch
-        screen = showsOnboardingOnLaunch ? .onboarding : .checkingRegistration
     }
 
     func loadStartScreen() async {
-        guard !showsOnboardingOnLaunch else { return }
-
         do {
             let registeredIDs = try await registeredCardRepository.fetchRegisteredCardIDs()
             guard !Task.isCancelled else { return }

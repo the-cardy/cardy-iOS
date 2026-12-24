@@ -39,23 +39,43 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
-    func testCanStartWithOnboardingWhenCardsAreAlreadyRegistered() {
-        let app = XCUIApplication()
-        app.launchArguments = ["-registeredCardIDs", "(SH-001)"]
-        app.launchEnvironment["CARDY_SHOW_ONBOARDING"] = "1"
-        app.launch()
-
+    func testOnboardingPreviewStartsEmptyOnEveryLaunchAndPreservesSavedCards() {
+        let app = appWithIsolatedRegistration()
         let addCard = app.buttons["내 카드 추가하기"]
+        let mrLife = app.buttons["my-card-SH-001"]
+        let nori = app.buttons["my-card-KB-001"]
+
+        app.launch()
         XCTAssertTrue(addCard.waitForExistence(timeout: 5))
         addCard.tap()
-        let registeredCard = app.descendants(matching: .any)
-            .matching(identifier: "registered-card-row-SH-001").firstMatch
-        XCTAssertTrue(registeredCard.waitForExistence(timeout: 5))
-
+        let mrLifeChoice = app.buttons["add-card-row-SH-001"]
+        XCTAssertTrue(mrLifeChoice.waitForExistence(timeout: 5))
+        mrLifeChoice.tap()
+        app.buttons["1장 추가하기"].tap()
+        XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
         app.terminate()
-        app.launchEnvironment.removeValue(forKey: "CARDY_SHOW_ONBOARDING")
+
+        app.launchEnvironment["CARDY_ONBOARDING_PREVIEW"] = "1"
         app.launch()
-        XCTAssertTrue(app.buttons["my-card-SH-001"].waitForExistence(timeout: 5))
+        XCTAssertTrue(addCard.waitForExistence(timeout: 5))
+        addCard.tap()
+        XCTAssertTrue(app.buttons["add-card-row-SH-001"].waitForExistence(timeout: 5))
+        app.buttons["add-card-row-KB-001"].tap()
+        app.buttons["1장 추가하기"].tap()
+        XCTAssertTrue(nori.waitForExistence(timeout: 5))
+        XCTAssertFalse(mrLife.exists)
+        app.terminate()
+
+        app.launch()
+        XCTAssertTrue(addCard.waitForExistence(timeout: 5))
+        addCard.tap()
+        XCTAssertTrue(app.buttons["add-card-row-KB-001"].waitForExistence(timeout: 5))
+        app.terminate()
+
+        app.launchEnvironment.removeValue(forKey: "CARDY_ONBOARDING_PREVIEW")
+        app.launch()
+        XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
+        XCTAssertFalse(nori.exists)
     }
 
     @MainActor

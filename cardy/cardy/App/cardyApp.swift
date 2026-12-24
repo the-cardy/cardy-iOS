@@ -11,11 +11,16 @@ import SwiftUI
 @main
 struct cardyApp: App {
     private let cardRepository = LocalCardRepository(bundle: .main)
-    private let registeredCardRepository: UserDefaultsRegisteredCardRepository
+    private let registeredCardRepository: any RegisteredCardRepository
 
     init() {
         #if DEBUG
-        if let suiteName = ProcessInfo.processInfo.environment["CARDY_UI_TEST_DEFAULTS_SUITE"],
+        let environment = ProcessInfo.processInfo.environment
+        if environment["CARDY_ONBOARDING_PREVIEW"] == "1" {
+            registeredCardRepository = InMemoryRegisteredCardRepository()
+            return
+        }
+        if let suiteName = environment["CARDY_UI_TEST_DEFAULTS_SUITE"],
            let defaults = UserDefaults(suiteName: suiteName) {
             registeredCardRepository = UserDefaultsRegisteredCardRepository(defaults: defaults)
             return
@@ -24,20 +29,11 @@ struct cardyApp: App {
         registeredCardRepository = UserDefaultsRegisteredCardRepository()
     }
 
-    private var showsOnboardingOnLaunch: Bool {
-        #if DEBUG
-        ProcessInfo.processInfo.environment["CARDY_SHOW_ONBOARDING"] == "1"
-        #else
-        false
-        #endif
-    }
-
     var body: some Scene {
         WindowGroup {
             RootView(
                 cardRepository: cardRepository,
-                registeredCardRepository: registeredCardRepository,
-                showsOnboardingOnLaunch: showsOnboardingOnLaunch
+                registeredCardRepository: registeredCardRepository
             )
         }
     }

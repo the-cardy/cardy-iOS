@@ -26,15 +26,13 @@ struct RootView: View {
 
     init(
         cardRepository: any CardRepository,
-        registeredCardRepository: any RegisteredCardRepository,
-        showsOnboardingOnLaunch: Bool = false
+        registeredCardRepository: any RegisteredCardRepository
     ) {
         self.cardRepository = cardRepository
         self.registeredCardRepository = registeredCardRepository
         _viewModel = State(initialValue: RootViewModel(
             cardRepository: cardRepository,
-            registeredCardRepository: registeredCardRepository,
-            showsOnboardingOnLaunch: showsOnboardingOnLaunch
+            registeredCardRepository: registeredCardRepository
         ))
     }
 
