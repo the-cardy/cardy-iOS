@@ -20,13 +20,13 @@ struct CardDetailView: View {
                     Spacer(minLength: 0)
                     removeButton
                 }
-                .foregroundStyle(Color(.appText))
+                .foregroundStyle(Color(.tempText))
                 .padding(.horizontal, 22)
                 .padding(.top, 4)
                 .frame(minHeight: geometry.size.height, alignment: .top)
             }
         }
-        .background(Color(.appCanvas).ignoresSafeArea())
+        .background(Color(.tempBackground).ignoresSafeArea())
         .modifier(TopNavigationBar(title: "카드 혜택"))
     }
 
@@ -57,7 +57,7 @@ struct CardDetailView: View {
             Text("이 카드 삭제하기")
                 .font(.system(size: 12))
                 .underline()
-                .foregroundStyle(Color(.appSecondaryText))
+                .foregroundStyle(Color(.tempSecondaryText))
                 .padding(.horizontal, 8)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
@@ -89,7 +89,7 @@ struct CardDetailView: View {
     private func supportingText(_ label: String) -> some View {
         Text(label)
             .font(.system(size: 12))
-            .foregroundStyle(Color(.appSecondaryText))
+            .foregroundStyle(Color(.tempSecondaryText))
             .fixedSize(horizontal: false, vertical: true)
     }
 }

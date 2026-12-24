@@ -20,7 +20,7 @@ struct MyCardsView: View {
 
                 Text("카드 \(cards.count)장 · 누르면 혜택을 볼 수 있어요")
                     .font(.system(size: 13))
-                    .foregroundStyle(Color(.appSecondaryText))
+                    .foregroundStyle(Color(.tempSecondaryText))
 
                 ForEach(cards, id: \.id) { card in
                     Button {
@@ -38,7 +38,7 @@ struct MyCardsView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             legalLinks
         }
-        .background(Color(.appCanvas).ignoresSafeArea())
+        .background(Color(.tempBackground).ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 
@@ -46,7 +46,7 @@ struct MyCardsView: View {
         HStack {
             Text("내 카드")
                 .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(Color(.appText))
+                .foregroundStyle(Color(.tempText))
                 .accessibilityAddTraits(.isHeader)
 
             Spacer()
@@ -70,6 +70,6 @@ struct MyCardsView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(Color(.appCanvas))
+        .background(Color(.tempBackground))
     }
 }

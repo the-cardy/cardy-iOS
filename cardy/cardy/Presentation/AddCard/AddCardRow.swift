@@ -27,13 +27,13 @@ struct AddCardRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.name)
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(status == .registered ? Color(.appSecondaryText) : Color(.appText))
+                    .foregroundStyle(status == .registered ? Color(.tempSecondaryText) : Color(.tempText))
                     .lineLimit(1)
 
                 if let type = card.type {
                     Text(type)
                         .font(.system(size: 12))
-                        .foregroundStyle(status == .registered ? Color(.appMutedText) : Color(.appSecondaryText))
+                        .foregroundStyle(Color(.tempSecondaryText))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -43,7 +43,7 @@ struct AddCardRow: View {
         .padding(.leading, 13)
         .padding(.trailing, 15)
         .frame(minHeight: status == .selected ? 62 : 60)
-        .background(Color(.appCanvas), in: RoundedRectangle(cornerRadius: 12))
+        .background(Color(.tempBackground), in: RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12)
                 .strokeBorder(borderColor, lineWidth: status == .selected ? 2 : 1)
@@ -56,7 +56,7 @@ struct AddCardRow: View {
         if status == .registered {
             Text("추가됨")
                 .font(.system(size: 12))
-                .foregroundStyle(Color(.appSecondaryText))
+                .foregroundStyle(Color(.tempSecondaryText))
         } else {
             Image(status == .selected ? .cardSelectionOn : .cardSelectionOff)
                 .resizable()
@@ -67,9 +67,9 @@ struct AddCardRow: View {
 
     private var borderColor: Color {
         switch status {
-        case .available: Color(.cardOutline)
-        case .selected: Color(.cardOutlineSelected)
-        case .registered: Color(.cardOutlineRegistered)
+        case .available: Color(.tempBorder)
+        case .selected: Color(.tempText)
+        case .registered: Color(.tempBorder).opacity(0.45)
         }
     }
 }

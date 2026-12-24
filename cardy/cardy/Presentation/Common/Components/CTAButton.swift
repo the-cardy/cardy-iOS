@@ -28,10 +28,10 @@ private struct CTAButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 16, weight: .bold))
-            .foregroundStyle(isEnabled ? .white : Color(.appMutedText))
+            .foregroundStyle(isEnabled ? .white : Color(.tempSecondaryText))
             .frame(maxWidth: .infinity, minHeight: 51)
             .background(
-                isEnabled ? Color.accentColor : Color(.appSurface),
+                isEnabled ? Color.accentColor : Color(.tempSurface),
                 in: RoundedRectangle(cornerRadius: 12)
             )
             .opacity(configuration.isPressed ? 0.85 : 1)
