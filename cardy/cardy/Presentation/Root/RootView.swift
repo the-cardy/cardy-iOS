@@ -8,20 +8,78 @@
 import SwiftUI
 
 struct RootView: View {
-    let cardRepository: any CardRepository
-    let registeredCardRepository: any RegisteredCardRepository
+    private enum Destination: Hashable {
+        case addCard
+    }
+
+    private let cardRepository: any CardRepository
+    private let registeredCardRepository: any RegisteredCardRepository
+
+    @State private var viewModel: RootViewModel
+    @State private var path: [Destination] = []
+    @State private var readAttempt = 0
+    init(
+        cardRepository: any CardRepository,
+        registeredCardRepository: any RegisteredCardRepository
+    ) {
+        self.cardRepository = cardRepository
+        self.registeredCardRepository = registeredCardRepository
+        _viewModel = State(initialValue: RootViewModel(
+            cardRepository: cardRepository,
+            registeredCardRepository: registeredCardRepository
+        ))
+    }
 
     var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink("내 카드 추가") {
-                    AddCardView(viewModel: AddCardViewModel(
-                        cardRepository: cardRepository,
-                        registeredCardRepository: registeredCardRepository
-                    ))
+        NavigationStack(path: $path) {
+            Group {
+                switch viewModel.screen {
+                case .checkingRegistration:
+                    Color.clear
+                case .onboarding:
+                    OnboardingView(onAddCard: openAddCard)
+                case .myCards(let cards):
+                    MyCardsView(
+                        cards: cards,
+                        onAddCard: openAddCard
+                    )
+                case .addCard:
+                    addCardView
+                        .toolbar(.hidden, for: .navigationBar)
+                case .readFailed:
+                    VStack(spacing: 16) {
+                        Text("다시 시도해 주세요")
+                        Button("다시 시도") {
+                            readAttempt += 1
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                    .padding()
                 }
             }
-            .navigationTitle("cardy")
+            .navigationDestination(for: Destination.self) { destination in
+                switch destination {
+                case .addCard:
+                    addCardView
+                        .toolbar(.visible, for: .navigationBar)
+                }
+            }
         }
+        .task(id: readAttempt) {
+            await viewModel.loadStartScreen()
+        }
+    }
+
+    private var addCardView: some View {
+        AddCardView(
+            viewModel: AddCardViewModel(
+                cardRepository: cardRepository,
+                registeredCardRepository: registeredCardRepository
+            )
+        )
+    }
+
+    private func openAddCard() {
+        path.append(.addCard)
     }
 }

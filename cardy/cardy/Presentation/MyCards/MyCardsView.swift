@@ -1,0 +1,67 @@
+//
+//  MyCardsView.swift
+//  cardy
+//
+//  Created by 김세령 on 12/24/26.
+//
+
+import SwiftUI
+
+struct MyCardsView: View {
+    let cards: [Card]
+    let onAddCard: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                header
+
+                Text("카드 \(cards.count)장")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color(.appSecondaryText))
+
+                ForEach(cards, id: \.id) { card in
+                    MyCardRow(card: card)
+                }
+            }
+            .padding(.horizontal, 22)
+            .padding(.vertical, 8)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            legalLinks
+        }
+        .background(Color(.appCanvas).ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var header: some View {
+        HStack {
+            Text("내 카드")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(Color(.appText))
+                .accessibilityAddTraits(.isHeader)
+
+            Spacer()
+
+            Button(action: onAddCard) {
+                Text("+")
+                    .font(.system(size: 26))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 44, height: 44, alignment: .trailing)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("내 카드 추가")
+        }
+    }
+
+    private var legalLinks: some View {
+        HStack(spacing: 20) {
+            LegalTextLink(title: "개인정보처리방침", destination: ExternalURLHandler.privacyPolicyURL)
+            LegalTextLink(title: "이용약관", destination: ExternalURLHandler.termsURL)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(Color(.appCanvas))
+    }
+}

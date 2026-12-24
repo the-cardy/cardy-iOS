@@ -1,0 +1,57 @@
+//
+//  RootViewModel.swift
+//  cardy
+//
+//  Created by 김세령 on 12/24/26.
+//
+
+import Observation
+
+@Observable
+final class RootViewModel {
+    enum Screen: Equatable {
+        case checkingRegistration
+        case onboarding
+        case myCards([Card])
+        case addCard
+        case readFailed
+    }
+
+    private let cardRepository: any CardRepository
+    private let registeredCardRepository: any RegisteredCardRepository
+
+    private(set) var screen = Screen.checkingRegistration
+
+    init(
+        cardRepository: any CardRepository,
+        registeredCardRepository: any RegisteredCardRepository
+    ) {
+        self.cardRepository = cardRepository
+        self.registeredCardRepository = registeredCardRepository
+    }
+
+    func loadStartScreen() async {
+        do {
+            let registeredIDs = try await registeredCardRepository.fetchRegisteredCardIDs()
+            guard !Task.isCancelled else { return }
+
+            guard !registeredIDs.isEmpty else {
+                screen = .onboarding
+                return
+            }
+
+            let catalog = try await cardRepository.fetchCards()
+            guard !Task.isCancelled else { return }
+
+            let cards = registeredCards(ids: registeredIDs, catalog: catalog)
+            screen = cards.isEmpty ? .addCard : .myCards(cards)
+        } catch {
+            guard !Task.isCancelled else { return }
+            screen = .readFailed
+        }
+    }
+
+    private func registeredCards(ids: [String], catalog: [Card]) -> [Card] {
+        ids.compactMap { id in catalog.first { $0.id == id } }
+    }
+}

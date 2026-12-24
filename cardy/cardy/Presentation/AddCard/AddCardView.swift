@@ -36,7 +36,6 @@ struct AddCardView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .background(Color(.appCanvas).ignoresSafeArea())
-        .navigationTitle("내 카드 추가")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color(.appCanvas), for: .navigationBar)
         .task(id: readAttempt) {
