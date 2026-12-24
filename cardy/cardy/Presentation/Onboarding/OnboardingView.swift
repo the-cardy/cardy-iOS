@@ -1,0 +1,71 @@
+//
+//  OnboardingView.swift
+//  cardy
+//
+//  Created by 김세령 on 12/24/26.
+//
+
+import SwiftUI
+
+struct OnboardingView: View {
+    let onAddCard: () -> Void
+
+    var body: some View {
+        GeometryReader { geometry in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("내 카드 혜택 모아보기")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(Color(.appSecondaryText))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Color(.appSurface), in: RoundedRectangle(cornerRadius: 6))
+
+                    Text("내 카드 혜택,\n외우지 말고 꺼내 봐요")
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundStyle(Color(.appText))
+                        .accessibilityAddTraits(.isHeader)
+
+                    Text("카드만 고르면 할인과 월 한도가 보여요\n로그인도 카드 번호도 필요 없어요")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color(.appSecondaryText))
+
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color(.appSurface))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12)
+                                .strokeBorder(Color(.appBorder), lineWidth: 1)
+                        }
+                        .overlay(alignment: .topLeading) {
+                            Text("내 카드와 업종별 혜택 목록")
+                                .font(.system(size: 13))
+                                .foregroundStyle(Color(.appSecondaryText))
+                                .padding(15)
+                        }
+                        .frame(minHeight: 160, maxHeight: .infinity)
+                }
+                .frame(maxWidth: .infinity, minHeight: max(0, geometry.size.height - 26), alignment: .topLeading)
+                .padding(.horizontal, 26)
+                .padding(.vertical, 13)
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 14) {
+                HStack(spacing: 0) {
+                    Text("시작하면 ")
+                    LegalTextLink(title: "이용약관", destination: ExternalURLHandler.termsURL)
+                    Text("에 동의하게 돼요")
+                }
+                .font(.system(size: 12))
+                .foregroundStyle(Color(.appSecondaryText))
+
+                CTAButton("내 카드 추가하기", action: onAddCard)
+            }
+            .padding(.horizontal, 26)
+            .padding(.vertical, 8)
+            .background(Color(.appCanvas))
+        }
+        .background(Color(.appCanvas).ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+}
