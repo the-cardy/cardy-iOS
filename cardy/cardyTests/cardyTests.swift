@@ -25,12 +25,29 @@ struct cardyTests {
                 notice: nil
             )
         ]
-        let viewModel = AddCardViewModel(cardRepository: StubCardRepository(cards: expected))
+        let viewModel = AddCardViewModel(
+            cardRepository: StubCardRepository(cards: expected),
+            registeredCardRepository: EmptyRegisteredCardRepository()
+        )
 
         await viewModel.loadCards()
 
         #expect(viewModel.cards == expected)
         #expect(!viewModel.loadFailed)
+    }
+}
+
+private struct EmptyRegisteredCardRepository: RegisteredCardRepository {
+    func fetchRegisteredCardIDs() async throws -> [String] {
+        []
+    }
+
+    func registerCards(ids: [String]) async throws -> [String] {
+        ids
+    }
+
+    func removeCard(id: String) async throws -> [String] {
+        []
     }
 }
 

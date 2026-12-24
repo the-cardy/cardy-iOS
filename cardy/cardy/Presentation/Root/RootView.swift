@@ -9,12 +9,16 @@ import SwiftUI
 
 struct RootView: View {
     let cardRepository: any CardRepository
+    let registeredCardRepository: any RegisteredCardRepository
 
     var body: some View {
         NavigationStack {
             List {
                 NavigationLink("내 카드 추가") {
-                    AddCardView(viewModel: AddCardViewModel(cardRepository: cardRepository))
+                    AddCardView(viewModel: AddCardViewModel(
+                        cardRepository: cardRepository,
+                        registeredCardRepository: registeredCardRepository
+                    ))
                 }
             }
             .navigationTitle("cardy")

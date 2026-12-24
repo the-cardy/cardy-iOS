@@ -15,7 +15,7 @@ struct AddCardView: View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("추가할 카드를 골라 주세요")
+                    Text(viewModel.hasRegisteredAllCards ? "카드를 모두 추가했어요" : "추가할 카드를 골라 주세요")
                         .font(.system(size: 22, weight: .bold))
                         .foregroundStyle(Color(.appText))
                         .accessibilityAddTraits(.isHeader)
@@ -102,19 +102,37 @@ struct AddCardView: View {
                 .padding(.top, 100)
                 .onTapGesture { isSearchFocused = false }
         } else if !viewModel.cards.isEmpty {
+            if !viewModel.hasRegisteredAllCards {
+                Text("여러 장 고를 수 있어요")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Color(.appSecondaryText))
+            }
+
             VStack(spacing: 10) {
                 ForEach(visibleCards, id: \.id) { card in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(card.name)
-                            .foregroundStyle(Color(.appText))
-                        Text(card.issuer.name)
-                            .font(.caption)
-                            .foregroundStyle(Color(.appSecondaryText))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, 8)
+                    cardRow(card)
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func cardRow(_ card: Card) -> some View {
+        if viewModel.registeredIDs.contains(card.id) {
+            AddCardRow(card: card, status: .registered)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("registered-card-row-\(card.id)")
+        } else {
+            let isSelected = viewModel.selectedIDs.contains(card.id)
+            Button {
+                isSearchFocused = false
+                viewModel.toggleSelection(for: card)
+            } label: {
+                AddCardRow(card: card, status: isSelected ? .selected : .available)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+            .accessibilityIdentifier("add-card-row-\(card.id)")
         }
     }
 }
