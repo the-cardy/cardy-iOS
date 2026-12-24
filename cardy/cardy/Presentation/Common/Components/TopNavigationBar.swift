@@ -18,8 +18,14 @@ struct TopNavigationBar: ViewModifier {
             .toolbar(.visible, for: .navigationBar)
             .toolbarBackground(Color(.appCanvas), for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                let backItem = ToolbarItem(placement: .topBarLeading) {
                     BackButton()
+                }
+
+                if #available(iOS 26.0, *) {
+                    backItem.sharedBackgroundVisibility(.hidden)
+                } else {
+                    backItem
                 }
             }
     }
@@ -31,10 +37,14 @@ struct TopNavigationBar: ViewModifier {
             Button {
                 dismiss()
             } label: {
-                Image(systemName: "chevron.backward")
-                    .font(.system(size: 17, weight: .semibold))
+                Image(.navigationBack)
+                    .renderingMode(.template)
+                    .flipsForRightToLeftLayoutDirection(true)
                     .foregroundStyle(Color(.appText))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             .accessibilityLabel("뒤로가기")
         }
     }
