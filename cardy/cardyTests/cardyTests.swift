@@ -16,15 +16,38 @@ struct cardyTests {
                 id: "fixture-1",
                 name: "테스트 카드",
                 issuer: .init(id: "fixture-issuer", name: "테스트 카드사"),
-                benefits: []
+                issuerSearchNames: nil,
+                type: nil,
+                baseline: nil,
+                limitBasis: nil,
+                summary: nil,
+                benefits: [],
+                notice: nil
             )
         ]
-        let viewModel = AddCardViewModel(cardRepository: StubCardRepository(cards: expected))
+        let viewModel = AddCardViewModel(
+            cardRepository: StubCardRepository(cards: expected),
+            registeredCardRepository: EmptyRegisteredCardRepository()
+        )
 
         await viewModel.loadCards()
 
         #expect(viewModel.cards == expected)
         #expect(!viewModel.loadFailed)
+    }
+}
+
+private struct EmptyRegisteredCardRepository: RegisteredCardRepository {
+    func fetchRegisteredCardIDs() async throws -> [String] {
+        []
+    }
+
+    func registerCards(ids: [String]) async throws -> [String] {
+        ids
+    }
+
+    func removeCard(id: String) async throws -> [String] {
+        []
     }
 }
 
