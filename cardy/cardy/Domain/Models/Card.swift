@@ -1,15 +1,21 @@
-struct Card: Decodable, Equatable {
+struct Card: Decodable, Hashable {
     let id: String
     let name: String
     let issuer: Issuer
+    let issuerSearchNames: [String]?
+    let type: String?
+    let baseline: String?
+    let limitBasis: String?
+    let summary: String?
     let benefits: [Benefit]
+    let notice: String?
 
-    struct Issuer: Decodable, Equatable {
+    struct Issuer: Decodable, Hashable {
         let id: String
         let name: String
     }
 
-    struct Benefit: Decodable, Equatable {
+    struct Benefit: Decodable, Hashable {
         let id: String
         let category: String
         let title: String

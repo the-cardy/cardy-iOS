@@ -21,9 +21,9 @@ Presentation ──→ Domain ←── Data
 ## 카드 추가 화면으로 흐름 따라가기
 
 1. [cardyApp.swift](../cardy/cardy/App/cardyApp.swift)는 앱 번들을 사용하는 `LocalCardRepository(bundle: .main)`을 만들고 `RootView`에 전달합니다.
-2. [RootView.swift](../cardy/cardy/Presentation/Root/RootView.swift)는 그 값을 `any CardRepository`로 받아 둡니다. 루트의 `NavigationStack`에서 **내 카드 추가** 링크를 누르면, 같은 Repository를 생성자로 주입해 `AddCardViewModel`을 만들고 화면에 전달합니다. 복귀는 SwiftUI 기본 뒤로 가기 동작을 따릅니다.
-3. [AddCardView.swift](../cardy/cardy/Presentation/AddCard/AddCardView.swift)는 받은 ViewModel을 `@State`로 유지하고, 화면이 나타날 때 `.task`에서 `loadCards()`를 호출합니다.
-4. [AddCardViewModel.swift](../cardy/cardy/Presentation/AddCard/AddCardViewModel.swift)는 Domain의 [CardRepository](../cardy/cardy/Domain/Repositories/CardRepository.swift)에 `fetchCards()`를 요청합니다. 성공하면 조회 결과를 `cards`에 저장하고, 실패하면 `loadFailed`를 갱신합니다. 화면 작업이 취소되면 결과를 상태에 반영하지 않습니다.
+2. [RootView.swift](../cardy/cardy/Presentation/Root/View/RootView.swift)는 그 값을 `any CardRepository`로 받아 둡니다. 루트의 `NavigationStack`에서 **내 카드 추가** 링크를 누르면, 같은 Repository를 생성자로 주입해 `AddCardViewModel`을 만들고 화면에 전달합니다. 복귀는 SwiftUI 기본 뒤로 가기 동작을 따릅니다.
+3. [AddCardView.swift](../cardy/cardy/Presentation/AddCard/View/AddCardView.swift)는 받은 ViewModel을 `@State`로 유지하고, 화면이 나타날 때 `.task`에서 `loadCards()`를 호출합니다.
+4. [AddCardViewModel.swift](../cardy/cardy/Presentation/AddCard/ViewModel/AddCardViewModel.swift)는 Domain의 [CardRepository](../cardy/cardy/Domain/Repositories/CardRepository.swift)에 `fetchCards()`를 요청합니다. 성공하면 조회 결과를 `cards`에 저장하고, 실패하면 `loadFailed`를 갱신합니다. 화면 작업이 취소되면 결과를 상태에 반영하지 않습니다.
 5. 런타임에는 App에서 주입한 [LocalCardRepository](../cardy/cardy/Data/Repositories/LocalCardRepository.swift)가 1차 MVP 데이터가 담긴 [CardCatalog.json](../cardy/cardy/Resources/CardCatalog.json)을 읽고 Domain의 [Card](../cardy/cardy/Domain/Models/Card.swift) 배열로 디코딩합니다. 카드 추가 화면은 제목과 조회 실패 상태를 표시하는 뼈대입니다.
 
 ## 등록 저장을 연결할 위치
@@ -34,7 +34,7 @@ Presentation ──→ Domain ←── Data
 
 ## 새 화면을 추가할 때
 
-1. `Presentation/<기능>/`에 View와 ViewModel을 함께 둡니다. 기존 Domain 모델과 Repository 계약으로 필요한 동작을 표현할 수 있는지 확인합니다.
+1. `Presentation/<기능>/` 안에서 파일을 역할에 따라 `View`, `ViewModel`, `Model` 폴더에 둡니다. 기존 Domain 모델과 Repository 계약으로 필요한 동작을 표현할 수 있는지 확인합니다.
 2. 화면에 필요한 Repository는 ViewModel 생성자로 주입합니다. 실제 저장·조회 구현은 Data에 두고, 실제 구현체는 App에서 구성합니다.
 3. 기존 `NavigationStack`에서 화면 진입과 복귀를 연결합니다. ViewModel은 화면 상태와 사용자 행동을 처리합니다.
 4. ViewModel 로직은 [생성자 주입 테스트](../cardy/cardyTests/cardyTests.swift), 카탈로그와 저장 변경은 [Repository 테스트](../cardy/cardyTests/CardRepositoryTests.swift)를 참고합니다. 화면 전환은 [카드 추가 화면 왕복 UI 테스트](../cardy/cardyUITests/cardyUITests.swift)를 참고합니다. 합성 카탈로그는 [테스트 fixture](../cardy/cardyTests/Fixtures/)에 둡니다.

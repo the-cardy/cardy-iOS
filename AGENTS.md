@@ -17,7 +17,7 @@
 | 위치 | 책임 | 기존 예시 |
 | --- | --- | --- |
 | `cardy/cardy/App/` | 앱 시작점과 실제 의존성 조립 | `cardyApp.swift` |
-| `cardy/cardy/Presentation/<기능>/` | 화면, 화면 상태, 사용자 입력, 화면 전환 | `AddCard/AddCardView.swift`, `AddCard/AddCardViewModel.swift` |
+| `cardy/cardy/Presentation/<기능>/` | 화면, 화면 상태, 사용자 입력, 화면 전환 | `AddCard/View/AddCardView.swift`, `AddCard/ViewModel/AddCardViewModel.swift` |
 | `cardy/cardy/Domain/` | 앱에서 사용하는 모델과 Repository 계약 | `Models/Card.swift`, `Repositories/CardRepository.swift` |
 | `cardy/cardy/Data/` | Domain 계약 구현, 리소스 읽기와 영속 저장 | `Repositories/LocalCardRepository.swift`, `Repositories/UserDefaultsRegisteredCardRepository.swift` |
 | `cardy/cardy/Resources/` | 앱에 포함되는 에셋과 데이터 | `CardCatalog.json`, `Assets.xcassets` |
@@ -27,7 +27,7 @@
 - ViewModel은 `@Observable`을 사용하고, 필요한 Domain Repository를 생성자로 받습니다. Data 구현체와 `Bundle`, `UserDefaults` 조작은 ViewModel에서 직접 사용하지 않습니다. View는 상태를 렌더링하고 사용자 동작을 전달합니다.
 - 기존 루트 `NavigationStack`과 SwiftUI 기본 뒤로 가기 동작을 활용합니다. 화면 전환은 View에서 처리하고, 공유 라우터나 UseCase는 이를 필요로 하는 요구가 합의됐을 때 추가합니다.
 - 앱 타깃의 기본 actor 격리는 `MainActor`입니다. 저장 작업이나 화면 상태 갱신에 임의의 큐 전환을 추가하기 전에 기존 격리와 취소 동작을 확인합니다. 등록 ID의 읽기·병합·쓰기는 하나의 중단 없는 작업으로 유지합니다.
-- 기존 이름과 코드 스타일을 따릅니다. 타입과 파일은 역할이 드러나는 이름을 쓰고, 기능 View와 ViewModel은 같은 폴더에 둡니다. 이미 있는 로직을 활용하고, 용도가 명확해질 때 공통화합니다.
+- 기존 이름과 코드 스타일을 따릅니다. 타입과 파일은 역할이 드러나는 이름을 쓰고, 기능 폴더 안에서 파일을 역할에 따라 View, ViewModel, Model 폴더에 둡니다. 이미 있는 로직을 활용하고, 용도가 명확해질 때 공통화합니다.
 
 ## 데이터와 배포
 

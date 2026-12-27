@@ -1,5 +1,7 @@
 @MainActor
 protocol RegisteredCardRepository {
     func fetchRegisteredCardIDs() async throws -> [String]
-    func registerCards(ids: [String]) async throws
+    @discardableResult
+    func registerCards(ids: [String]) async throws -> [String]
+    func removeCard(id: String) async throws -> [String]
 }

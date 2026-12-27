@@ -93,7 +93,7 @@ git switch -c 'feat/#12'
 | 대상 | 기준 | 예시 |
 | --- | --- | --- |
 | 타입과 파일 | 타입은 `UpperCamelCase`로 쓰고, 주 타입 이름을 파일 이름으로 사용합니다. | `Card.swift`, `LocalCardRepository.swift` |
-| 화면과 화면 상태 | 기능별로 View와 ViewModel을 같은 폴더에 두고 역할을 이름에 표시합니다. | `Presentation/AddCard/AddCardView.swift`, `AddCardViewModel.swift` |
+| 화면과 화면 상태 | 기능 폴더 안에서 View와 ViewModel을 역할별로 구분합니다. | `Presentation/AddCard/View/AddCardView.swift`, `Presentation/AddCard/ViewModel/AddCardViewModel.swift` |
 | 프로퍼티·함수·enum case | `lowerCamelCase`로 쓰고 동작이나 의미가 드러나는 이름을 사용합니다. | `loadCards()`, `loadFailed`, `registerCards(ids:)` |
 | 유닛 테스트 | 테스트 대상이나 역할이 드러나는 파일 이름과, 검증할 동작이 드러나는 테스트 이름을 사용합니다. | `CardRepositoryTests.swift`, `decodesCatalogFieldsAndOptionalBenefitDetails()` |
 
