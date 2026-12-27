@@ -20,7 +20,7 @@ Presentation ──→ Domain ←── Data
 
 ## 카드 추가 화면으로 흐름 따라가기
 
-1. [cardyApp.swift](../cardy/cardy/App/cardyApp.swift)는 앱 번들을 사용하는 `LocalCardRepository(bundle: .main)`을 만들고 `RootView`에 전달합니다.
+1. [CardyApp.swift](../cardy/cardy/App/CardyApp.swift)는 앱 번들을 사용하는 `LocalCardRepository(bundle: .main)`을 만들고 `RootView`에 전달합니다.
 2. [RootView.swift](../cardy/cardy/Presentation/Root/View/RootView.swift)는 그 값을 `any CardRepository`로 받아 둡니다. 루트의 `NavigationStack`에서 **내 카드 추가** 링크를 누르면, 같은 Repository를 생성자로 주입해 `AddCardViewModel`을 만들고 화면에 전달합니다. 복귀는 SwiftUI 기본 뒤로 가기 동작을 따릅니다.
 3. [AddCardView.swift](../cardy/cardy/Presentation/AddCard/View/AddCardView.swift)는 받은 ViewModel을 `@State`로 유지하고, 화면이 나타날 때 `.task`에서 `loadCards()`를 호출합니다.
 4. [AddCardViewModel.swift](../cardy/cardy/Presentation/AddCard/ViewModel/AddCardViewModel.swift)는 Domain의 [CardRepository](../cardy/cardy/Domain/Repositories/CardRepository.swift)에 `fetchCards()`를 요청합니다. 성공하면 조회 결과를 `cards`에 저장하고, 실패하면 `loadFailed`를 갱신합니다. 화면 작업이 취소되면 결과를 상태에 반영하지 않습니다.
