@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/SimplyDanny/SwiftLintPlugins",
+      "version": {
+        "version": "0.65.1",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "cardy", "target-membership": [ "cardy" ] },
     { "kind": "folder", "path": "cardyTests", "target-membership": [ "cardyTests" ] },
@@ -30,6 +39,9 @@
       "id": "A35FD29730D829E80010FD71",
       "product": "Products/cardy.app",
       "product-type": "application",
+      "dependencies": [
+        { "kind": "package", "package": "SwiftLintPlugins", "product-name": "SwiftLintBuildToolPlugin", "product-type": "build-tool-plugin" },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",

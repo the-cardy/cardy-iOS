@@ -16,7 +16,7 @@
 
 | 위치 | 책임 | 기존 예시 |
 | --- | --- | --- |
-| `cardy/cardy/App/` | 앱 시작점과 실제 의존성 조립 | `cardyApp.swift` |
+| `cardy/cardy/App/` | 앱 시작점과 실제 의존성 조립 | `CardyApp.swift` |
 | `cardy/cardy/Presentation/<기능>/` | 화면, 화면 상태, 사용자 입력, 화면 전환 | `AddCard/View/AddCardView.swift`, `AddCard/ViewModel/AddCardViewModel.swift` |
 | `cardy/cardy/Domain/` | 앱에서 사용하는 모델과 Repository 계약 | `Models/Card.swift`, `Repositories/CardRepository.swift` |
 | `cardy/cardy/Data/` | Domain 계약 구현, 리소스 읽기와 영속 저장 | `Repositories/LocalCardRepository.swift`, `Repositories/UserDefaultsRegisteredCardRepository.swift` |

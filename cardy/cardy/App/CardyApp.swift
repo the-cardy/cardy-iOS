@@ -1,5 +1,5 @@
 //
-//  cardyApp.swift
+//  CardyApp.swift
 //  cardy
 //
 //  Created by Seoyoung Lee on 12/21/26.
@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 @main
-struct cardyApp: App {
+struct CardyApp: App {
     private let cardRepository = LocalCardRepository(bundle: .main)
     private let registeredCardRepository: any RegisteredCardRepository
 
