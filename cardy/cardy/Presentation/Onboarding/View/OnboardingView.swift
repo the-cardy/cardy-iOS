@@ -15,6 +15,15 @@ struct OnboardingView: View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    Image(.cardyLogo)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 92, height: 24)
+                        .accessibilityLabel("cardy")
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 20)
+                        .padding(.bottom, 16)
+
                     Text("내 카드 혜택 모아보기")
                         .typography(.caption3)
                         .foregroundStyle(CardyColor.Text.secondary)
@@ -63,8 +72,8 @@ struct OnboardingView: View {
 
                 CTAButton("내 카드 추가하기", action: onAddCard)
             }
-            .padding(.horizontal, 26)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
             .background(CardyColor.Background.page)
         }
         .background(CardyColor.Background.page.ignoresSafeArea())

@@ -162,8 +162,8 @@ struct AddCardView: View {
             Task { await registerSelection() }
         }
         .disabled(count == 0 || viewModel.isSaving)
-        .padding(.horizontal, 22)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
         .background(CardyColor.Background.page)
     }
 
