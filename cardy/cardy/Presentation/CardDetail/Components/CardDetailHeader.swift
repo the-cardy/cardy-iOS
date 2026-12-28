@@ -34,6 +34,7 @@ struct CardDetailHeader: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.horizontal, contentInset)
+        .padding(.vertical, 24)
         .background {
             LinearGradient(
                 colors: [CardyColor.Background.default, CardyColor.Action.accent.opacity(0.16)],

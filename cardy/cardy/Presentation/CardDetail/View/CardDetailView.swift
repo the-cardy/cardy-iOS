@@ -28,7 +28,6 @@ struct CardDetailView: View {
                         .padding(.horizontal, contentInset)
                 }
                 .foregroundStyle(CardyColor.Text.primary)
-                .padding(.top, 4)
                 .frame(minHeight: geometry.size.height, alignment: .top)
             }
         }
