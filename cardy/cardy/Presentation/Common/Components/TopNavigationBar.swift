@@ -12,20 +12,26 @@ struct TopNavigationBar: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
-            .toolbar(.visible, for: .navigationBar)
-            .toolbarBackground(CardyColor.Background.page, for: .navigationBar)
-            .toolbar {
-                let backItem = ToolbarItem(placement: .topBarLeading) {
-                    BackButton()
+            .toolbar(.hidden, for: .navigationBar)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                ZStack {
+                    if !title.isEmpty {
+                        Text(title)
+                            .typography(.subtitle1)
+                            .foregroundStyle(CardyColor.Text.primary)
+                            .lineLimit(1)
+                            .padding(.horizontal, 56)
+                            .accessibilityAddTraits(.isHeader)
+                    }
                 }
-
-                if #available(iOS 26.0, *) {
-                    backItem.sharedBackgroundVisibility(.hidden)
-                } else {
-                    backItem
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .overlay(alignment: .leading) {
+                    BackButton()
+                        .padding(.leading, 6)
+                }
+                .background {
+                    CardyColor.Background.default.ignoresSafeArea(edges: .top)
                 }
             }
     }
@@ -38,10 +44,13 @@ struct TopNavigationBar: ViewModifier {
                 dismiss()
             } label: {
                 Image(.navigationBack)
-                    .renderingMode(.template)
+                    .renderingMode(.original)
+                    .resizable()
+                    .frame(width: 24, height: 24)
                     .flipsForRightToLeftLayoutDirection(true)
-                    .foregroundStyle(CardyColor.Icon.default)
-                    .frame(width: 44, height: 44)
+                    .accessibilityHidden(true)
+                    .padding(.leading, 8)
+                    .frame(width: 44, height: 44, alignment: .leading)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
