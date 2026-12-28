@@ -1,3 +1,10 @@
+//
+//  Typography.swift
+//  cardy
+//
+//  Created by Seoyoung Lee on 12/28/26.
+//
+
 import CoreText
 import SwiftUI
 import UIKit
