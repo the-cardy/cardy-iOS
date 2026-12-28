@@ -20,6 +20,8 @@ struct SearchField: View {
                 .renderingMode(.original)
                 .resizable()
                 .frame(width: 24, height: 24)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: focusInput)
                 .accessibilityHidden(true)
 
             TextField(
@@ -54,6 +56,15 @@ struct SearchField: View {
         .padding(.leading, 14)
         .padding(.trailing, 4)
         .frame(minHeight: 52)
-        .background(CardyColor.Background.subtle, in: RoundedRectangle(cornerRadius: 15))
+        .background {
+            RoundedRectangle(cornerRadius: 15)
+                .fill(CardyColor.Background.subtle)
+                .onTapGesture(perform: focusInput)
+        }
+    }
+
+    private func focusInput() {
+        guard !isInputDisabled else { return }
+        focus.wrappedValue = true
     }
 }
