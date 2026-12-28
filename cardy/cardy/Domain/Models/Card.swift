@@ -23,5 +23,14 @@ struct Card: Decodable, Hashable {
         let conditions: String?
         let sourceURL: String
         let verifiedOn: String
+        var display: Display?
+
+        struct Display: Decodable, Hashable {
+            let kind: String
+            let name: String
+            let value: String
+            let description: String?
+            let limit: String?
+        }
     }
 }

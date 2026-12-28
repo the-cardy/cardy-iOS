@@ -51,15 +51,7 @@ struct MyCardsView: View {
 
             Spacer()
 
-            Button(action: onAddCard) {
-                Text("+")
-                    .font(.system(size: 26))
-                    .foregroundStyle(CardyColor.Icon.brand)
-                    .frame(width: 44, height: 44, alignment: .trailing)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("내 카드 추가")
+            AddCardButton(action: onAddCard)
         }
     }
 

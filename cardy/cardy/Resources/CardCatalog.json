@@ -22,7 +22,13 @@
           "title": "공과금·통신 10% 할인",
           "conditions": "월 최대 3,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "공과금·통신",
+            "value": "10%",
+            "limit": "월 최대 3,000원"
+          }
         },
         {
           "id": "SH-001-02",
@@ -30,7 +36,14 @@
           "title": "편의점·병원·약국·세탁 10% 할인",
           "conditions": "밤 할인과 합쳐 월 최대 10,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "편의점·병원·약국·세탁",
+            "value": "10%",
+            "description": "밤 할인과 합쳐",
+            "limit": "월 최대 10,000원"
+          }
         },
         {
           "id": "SH-001-03",
@@ -38,7 +51,14 @@
           "title": "밤 온라인쇼핑·택시·음식점·카페 10% 할인",
           "conditions": "밤 9시~오전 9시, 편의점 등과 합쳐 월 최대 10,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "밤 온라인쇼핑·택시·음식점·카페",
+            "value": "10%",
+            "description": "밤 9시~오전 9시, 편의점 등과 합쳐",
+            "limit": "월 최대 10,000원"
+          }
         },
         {
           "id": "SH-001-04",
@@ -46,7 +66,14 @@
           "title": "토·일 대형마트 10% 할인",
           "conditions": "주유와 합쳐 월 최대 3,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "토·일 대형마트",
+            "value": "10%",
+            "description": "주유와 합쳐",
+            "limit": "월 최대 3,000원"
+          }
         },
         {
           "id": "SH-001-05",
@@ -54,7 +81,14 @@
           "title": "토·일 주유 리터당 60원 할인",
           "conditions": "대형마트와 합쳐 월 최대 3,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "토·일 주유",
+            "value": "리터당 60원",
+            "description": "대형마트와 합쳐",
+            "limit": "월 최대 3,000원"
+          }
         }
       ],
       "notice": "2026.12.23 카드사 공식 안내 기준이에요. 지난달 실적이 더 많으면 한도가 커져요. 1회 한도, 횟수 제한, 대상 가맹점은 카드사에서 확인해 주세요."
@@ -80,7 +114,14 @@
           "title": "온라인쇼핑 10% 할인",
           "conditions": "간편결제와 합쳐 월 최대 4,000원",
           "sourceURL": "https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "온라인쇼핑",
+            "value": "10%",
+            "description": "간편결제와 합쳐",
+            "limit": "월 최대 4,000원"
+          }
         },
         {
           "id": "WR-001-02",
@@ -88,7 +129,14 @@
           "title": "온라인 간편결제 5% 추가 할인",
           "conditions": "온라인쇼핑과 합쳐 월 최대 4,000원",
           "sourceURL": "https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "추가 할인",
+            "name": "온라인 간편결제",
+            "value": "추가 5%",
+            "description": "온라인쇼핑과 합쳐",
+            "limit": "월 최대 4,000원"
+          }
         },
         {
           "id": "WR-001-03",
@@ -96,7 +144,14 @@
           "title": "오프라인 쇼핑 10% 할인",
           "conditions": "백화점·대형마트·편의점 등, 월 최대 6,000원",
           "sourceURL": "https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "오프라인 쇼핑",
+            "value": "10%",
+            "description": "백화점·대형마트·편의점 등",
+            "limit": "월 최대 6,000원"
+          }
         },
         {
           "id": "WR-001-04",
@@ -104,7 +159,14 @@
           "title": "카페 10% 할인",
           "conditions": "스타벅스·폴바셋, 월 최대 5,000원",
           "sourceURL": "https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "카페",
+            "value": "10%",
+            "description": "스타벅스·폴바셋",
+            "limit": "월 최대 5,000원"
+          }
         },
         {
           "id": "WR-001-05",
@@ -112,7 +174,13 @@
           "title": "주말 주유 리터당 60원 할인",
           "conditions": "월 주유금액 30만원까지",
           "sourceURL": "https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "주말 주유",
+            "value": "리터당 60원",
+            "limit": "월 주유금액 30만원까지"
+          }
         }
       ],
       "notice": "2026.12.23 카드사 공식 안내 기준이에요. 지난달 실적이 더 많으면 쇼핑 할인 한도가 커져요. 1회 한도와 대상 가맹점은 카드사에서 확인해 주세요."
@@ -139,7 +207,14 @@
           "title": "카페 10% 할인",
           "conditions": "스타벅스·커피빈, 월 최대 3,000원 (실적 조건 없음)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "카페",
+            "value": "10%",
+            "description": "스타벅스·커피빈\n실적 조건 없음",
+            "limit": "월 최대 3,000원"
+          }
         },
         {
           "id": "KB-001-02",
@@ -147,7 +222,14 @@
           "title": "앱 결제 10% 할인",
           "conditions": "구글플레이스토어·앱스토어, 월 최대 5,000원",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "앱 결제",
+            "value": "10%",
+            "description": "구글플레이스토어·앱스토어",
+            "limit": "월 최대 5,000원"
+          }
         },
         {
           "id": "KB-001-03",
@@ -155,7 +237,14 @@
           "title": "공연 10% 할인",
           "conditions": "인터파크 티켓, 월 최대 7,000원",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "공연",
+            "value": "10%",
+            "description": "인터파크 티켓",
+            "limit": "월 최대 7,000원"
+          }
         },
         {
           "id": "KB-001-04",
@@ -163,7 +252,14 @@
           "title": "뷰티 5% 할인",
           "conditions": "올리브영·미용실, 월 최대 2,000원",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "뷰티",
+            "value": "5%",
+            "description": "올리브영·미용실",
+            "limit": "월 최대 2,000원"
+          }
         },
         {
           "id": "KB-001-05",
@@ -171,7 +267,14 @@
           "title": "편의점 5% 할인",
           "conditions": "GS25·CU, 월 최대 2,000원",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "편의점",
+            "value": "5%",
+            "description": "GS25·CU",
+            "limit": "월 최대 2,000원"
+          }
         },
         {
           "id": "KB-001-06",
@@ -179,7 +282,14 @@
           "title": "구독 1,000원 할인",
           "conditions": "넷플릭스·유튜브 프리미엄, 월 최대 2,000원 (1만원 이상 결제 시)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "구독",
+            "value": "1,000원",
+            "description": "넷플릭스·유튜브 프리미엄\n1만원 이상 결제 시",
+            "limit": "월 최대 2,000원"
+          }
         },
         {
           "id": "KB-001-07",
@@ -187,7 +297,14 @@
           "title": "배달 1,000원 할인",
           "conditions": "배달의민족·요기요, 월 최대 1,000원 (1만원 이상 결제 시)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "배달",
+            "value": "1,000원",
+            "description": "배달의민족·요기요\n1만원 이상 결제 시",
+            "limit": "월 최대 1,000원"
+          }
         },
         {
           "id": "KB-001-08",
@@ -195,7 +312,14 @@
           "title": "통신요금 2,500원 할인",
           "conditions": "월 최대 2,500원 (5만원 이상 자동납부 시)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "통신요금",
+            "value": "2,500원",
+            "description": "5만원 이상 자동납부 시",
+            "limit": "월 최대 2,500원"
+          }
         },
         {
           "id": "KB-001-09",
@@ -203,7 +327,14 @@
           "title": "영화 4,000원 할인",
           "conditions": "CGV, 월 최대 8,000원 (1만원 이상 결제 시)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "영화",
+            "value": "4,000원",
+            "description": "CGV\n1만원 이상 결제 시",
+            "limit": "월 최대 8,000원"
+          }
         },
         {
           "id": "KB-001-10",
@@ -211,7 +342,14 @@
           "title": "놀이공원 티켓 15,000원 할인",
           "conditions": "에버랜드·롯데월드, 월 최대 15,000원 (3만원 이상 결제 시)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정액 할인",
+            "name": "놀이공원 티켓",
+            "value": "15,000원",
+            "description": "에버랜드·롯데월드\n3만원 이상 결제 시",
+            "limit": "월 최대 15,000원"
+          }
         },
         {
           "id": "KB-001-11",
@@ -219,7 +357,14 @@
           "title": "KB Pay 결제 2% 추가 할인",
           "conditions": "월 최대 온라인 2,000원, 오프라인 3,000원\n(지난달 실적 30만원 이상)",
           "sourceURL": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=07964",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "추가 할인",
+            "name": "KB Pay 결제",
+            "value": "추가 2%",
+            "description": "지난달 실적 30만원 이상",
+            "limit": "온라인 월 최대 2,000원\n오프라인 월 최대 3,000원"
+          }
         }
       ],
       "notice": "2026.12.23 카드사 공식 안내 기준이에요. 모든 할인을 합쳐 월 최대 20,000원이고, 지난달 실적이 더 많으면 한도가 커져요. 횟수 제한은 카드사에서 확인해 주세요."
@@ -245,7 +390,14 @@
           "title": "편의점 5% 할인",
           "conditions": "CU·GS25·세븐일레븐·이마트24, 월 최대 3,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "편의점",
+            "value": "5%",
+            "description": "CU·GS25·세븐일레븐·이마트24",
+            "limit": "월 최대 3,000원"
+          }
         },
         {
           "id": "SH-002-02",
@@ -253,7 +405,13 @@
           "title": "대중교통 1% 할인",
           "conditions": "월 최대 3,000원",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "대중교통",
+            "value": "1%",
+            "limit": "월 최대 3,000원"
+          }
         },
         {
           "id": "SH-002-03",
@@ -261,7 +419,14 @@
           "title": "해외 대중교통 1% 할인",
           "conditions": "월 최대 3,000원 (실적 조건 없음)",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "정률 할인",
+            "name": "해외 대중교통",
+            "value": "1%",
+            "description": "실적 조건 없음",
+            "limit": "월 최대 3,000원"
+          }
         },
         {
           "id": "SH-002-04",
@@ -269,7 +434,14 @@
           "title": "해외 결제 수수료 면제",
           "conditions": "한도 없음 (실적 조건 없음)",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "수수료 면제",
+            "name": "해외 결제 수수료",
+            "value": "면제",
+            "description": "실적 조건 없음",
+            "limit": "한도 없음"
+          }
         },
         {
           "id": "SH-002-05",
@@ -277,7 +449,14 @@
           "title": "해외 ATM 인출 수수료 면제",
           "conditions": "횟수 제한 없음 (실적 조건 없음)",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "수수료 면제",
+            "name": "해외 ATM 인출 수수료",
+            "value": "면제",
+            "description": "실적 조건 없음",
+            "limit": "횟수 제한 없음"
+          }
         },
         {
           "id": "SH-002-06",
@@ -285,7 +464,14 @@
           "title": "공항 라운지 본인 무료 입장",
           "conditions": "반기 1회, 연 2회",
           "sourceURL": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
-          "verifiedOn": "2026-12-23"
+          "verifiedOn": "2026-12-23",
+          "display": {
+            "kind": "무료 이용",
+            "name": "공항 라운지 본인 입장",
+            "value": "무료",
+            "description": "반기 1회",
+            "limit": "연 2회"
+          }
         }
       ],
       "notice": "2026.12.23 카드사 공식 안내 기준이에요. 횟수와 결제 방법 제한은 카드사에서 확인해 주세요."

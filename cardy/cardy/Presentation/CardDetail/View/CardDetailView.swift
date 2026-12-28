@@ -10,18 +10,24 @@ import SwiftUI
 struct CardDetailView: View {
     let card: Card
     let onRequestRemoval: () -> Void
+    private let contentInset: CGFloat = 22
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    cardHeader
-                    benefits
+                    CardDetailHeader(card: card, contentInset: contentInset)
+                    CardBenefitList(
+                        benefits: card.benefits,
+                        limitBasis: card.limitBasis,
+                        notice: card.notice,
+                        headingAndNoticeInset: contentInset
+                    )
                     Spacer(minLength: 0)
                     removeButton
+                        .padding(.horizontal, contentInset)
                 }
                 .foregroundStyle(CardyColor.Text.primary)
-                .padding(.horizontal, 22)
                 .padding(.top, 4)
                 .frame(minHeight: geometry.size.height, alignment: .top)
             }
@@ -30,65 +36,8 @@ struct CardDetailView: View {
         .modifier(TopNavigationBar(title: "카드 혜택"))
     }
 
-    private var benefits: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("이 카드의 혜택")
-                    .typography(.title4)
-                    .accessibilityAddTraits(.isHeader)
-                if let limitBasis = card.limitBasis {
-                    supportingText(limitBasis)
-                }
-            }
-
-            ForEach(card.benefits, id: \.id) { benefit in
-                CardBenefitRow(benefit: benefit)
-            }
-
-            if let notice = card.notice {
-                supportingText(notice)
-            }
-        }
-    }
-
     private var removeButton: some View {
-        Button(action: onRequestRemoval) {
-            Text("이 카드 삭제하기")
-                .underline()
-                .typography(.caption3)
-                .foregroundStyle(CardyColor.Text.secondary)
-                .padding(.horizontal, 8)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-    }
-
-    private var cardHeader: some View {
-        VStack(spacing: 8) {
-            CardArtwork(card: card, orientation: .landscape)
-                .frame(width: 150, height: 94)
-
-            Text(card.name)
-                .typography(.title4)
-                .accessibilityAddTraits(.isHeader)
-
-            if let type = card.type {
-                supportingText(type)
-            }
-            if let baseline = card.baseline {
-                supportingText(baseline)
-            }
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-    }
-
-    private func supportingText(_ label: String) -> some View {
-        Text(label)
-            .typography(.caption3)
-            .foregroundStyle(CardyColor.Text.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+        TextButton("이 카드 삭제하기", action: onRequestRemoval)
+            .frame(maxWidth: .infinity)
     }
 }

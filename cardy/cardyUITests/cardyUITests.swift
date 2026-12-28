@@ -230,6 +230,9 @@ final class cardyUITests: XCTestCase {
         XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["지난달 실적이 30만원 이상이면 받을 수 있어요"].exists)
         XCTAssertTrue(app.staticTexts["이 카드의 혜택"].exists)
+        XCTAssertTrue(app.staticTexts["정률 할인"].exists)
+        XCTAssertTrue(app.staticTexts["공과금·통신"].exists)
+        XCTAssertTrue(app.staticTexts["월 최대 3,000원"].firstMatch.exists)
         capture(app, name: "Card detail — Mr.Life")
         app.buttons["뒤로가기"].tap()
         XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
@@ -238,6 +241,11 @@ final class cardyUITests: XCTestCase {
 
         let removeCard = app.buttons["이 카드 삭제하기"]
         let confirmation = app.staticTexts["내 카드에서 삭제할까요?"]
+        let noticeSource = app.staticTexts["2026.12.23 카드사 공식 안내 기준이에요."]
+        for _ in 0..<4 where !removeCard.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(noticeSource.isHittable)
         removeCard.tap()
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         capture(app, name: "Card detail — removal confirmation")
@@ -259,8 +267,15 @@ final class cardyUITests: XCTestCase {
         XCTAssertFalse(mrLife.exists)
         nori.tap()
         XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
-        app.swipeUp()
-        XCTAssertTrue(app.staticTexts["KB Pay 결제 2% 추가 할인"].isHittable)
+        let extraBenefit = app.staticTexts["KB Pay 결제"]
+        for _ in 0..<6 where !extraBenefit.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(extraBenefit.isHittable)
+        XCTAssertTrue(app.staticTexts["추가 2%"].isHittable)
+        for _ in 0..<3 where !removeCard.isHittable {
+            app.swipeUp()
+        }
         removeCard.tap()
         app.buttons["삭제"].tap()
 
