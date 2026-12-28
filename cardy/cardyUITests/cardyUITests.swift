@@ -111,8 +111,10 @@ final class cardyUITests: XCTestCase {
 
         let kbRow = app.buttons["add-card-row-KB-001"]
         let shRow = app.buttons["add-card-row-SH-001"]
+        let clearSearch = app.buttons["검색어 지우기"]
         XCTAssertTrue(kbRow.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["추가하기"].isEnabled)
+        XCTAssertFalse(clearSearch.exists)
         capture(app, name: "Card add — initial")
 
         kbRow.tap()
@@ -124,7 +126,9 @@ final class cardyUITests: XCTestCase {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52)).tap()
         XCTAssertTrue(app.buttons["1장 추가하기"].waitForExistence(timeout: 5))
         capture(app, name: "Card add — no results")
-        app.buttons["검색어 지우기"].tap()
+        clearSearch.tap()
+        XCTAssertFalse(clearSearch.exists)
+        XCTAssertTrue(kbRow.exists)
         search.tap()
         search.typeText("mr life")
         XCTAssertTrue(shRow.exists)
@@ -133,7 +137,7 @@ final class cardyUITests: XCTestCase {
 
         let register = app.buttons["2장 추가하기"]
         XCTAssertTrue(register.waitForExistence(timeout: 5))
-        app.buttons["검색어 지우기"].tap()
+        clearSearch.tap()
         capture(app, name: "Card add — selected")
         register.tap()
         assertAddedCards(app)
