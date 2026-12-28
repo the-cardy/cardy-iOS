@@ -15,7 +15,7 @@ struct CardArtwork: View {
             .fill(CardyColor.Background.brand)
             .overlay {
                 Text(issuerName)
-                    .font(.caption2.bold())
+                    .typography(.caption3)
                     .foregroundStyle(CardyColor.Text.inverse)
             }
     }

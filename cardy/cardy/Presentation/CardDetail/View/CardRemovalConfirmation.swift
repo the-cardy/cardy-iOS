@@ -20,7 +20,7 @@ struct CardRemovalConfirmation: View {
 
             VStack(spacing: 20) {
                 Text("내 카드에서 삭제할까요?")
-                    .font(.system(size: 17, weight: .bold))
+                    .typography(.title4)
                     .foregroundStyle(CardyColor.Text.primary)
                     .accessibilityAddTraits(.isHeader)
 
@@ -47,7 +47,7 @@ struct CardRemovalConfirmation: View {
 
     private func actionLabel(_ title: String, foreground: Color, background: Color) -> some View {
         Text(title)
-            .font(.system(size: 15, weight: .medium))
+            .typography(.body2)
             .foregroundStyle(foreground)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(background, in: RoundedRectangle(cornerRadius: 10))

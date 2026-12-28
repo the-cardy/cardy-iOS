@@ -13,11 +13,11 @@ struct CardBenefitRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(benefit.title)
-                .font(.system(size: 15, weight: .bold))
+                .typography(.subtitle1)
 
             if let conditions = benefit.conditions {
                 Text(conditions)
-                    .font(.system(size: 12))
+                    .typography(.caption3)
                     .foregroundStyle(CardyColor.Text.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

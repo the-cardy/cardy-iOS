@@ -20,7 +20,7 @@ struct AddCardView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(viewModel.hasRegisteredAllCards ? "카드를 모두 추가했어요" : "추가할 카드를 골라 주세요")
-                        .font(.system(size: 22, weight: .bold))
+                        .typography(.title2)
                         .foregroundStyle(CardyColor.Text.primary)
                         .accessibilityAddTraits(.isHeader)
 
@@ -60,7 +60,7 @@ struct AddCardView: View {
                 text: query,
                 prompt: Text("카드사나 카드 이름 검색").foregroundStyle(CardyColor.Text.tertiary)
             )
-            .font(.system(size: 14))
+            .typography(.body3)
             .foregroundStyle(CardyColor.Text.brand)
             .focused($isSearchFocused)
             .submitLabel(.search)
@@ -97,16 +97,20 @@ struct AddCardView: View {
         if viewModel.loadFailed {
             VStack(spacing: 12) {
                 Text("다시 시도해 주세요")
+                    .typography(.body3)
                     .foregroundStyle(CardyColor.Text.secondary)
-                Button("다시 시도") {
+                Button {
                     readAttempt += 1
+                } label: {
+                    Text("다시 시도")
+                        .typography(.body2)
                 }
             }
             .frame(maxWidth: .infinity)
             .padding(.top, 100)
         } else if visibleCards.isEmpty && !viewModel.cards.isEmpty {
             Text("검색 결과가 없어요")
-                .font(.system(size: 15))
+                .typography(.body3)
                 .foregroundStyle(CardyColor.Text.secondary)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 100)
@@ -114,7 +118,7 @@ struct AddCardView: View {
         } else if !viewModel.cards.isEmpty {
             if !viewModel.hasRegisteredAllCards {
                 Text("여러 장 고를 수 있어요")
-                    .font(.system(size: 13, weight: .medium))
+                    .typography(.caption1)
                     .foregroundStyle(CardyColor.Text.secondary)
             }
 

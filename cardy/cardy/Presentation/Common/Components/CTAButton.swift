@@ -27,7 +27,7 @@ private struct CTAButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 16, weight: .bold))
+            .typography(.subtitle1)
             .foregroundStyle(isEnabled ? CardyColor.Text.inverse : CardyColor.Text.disabled)
             .frame(maxWidth: .infinity, minHeight: 51)
             .background(

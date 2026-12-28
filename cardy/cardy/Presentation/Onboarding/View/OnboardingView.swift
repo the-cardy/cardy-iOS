@@ -16,19 +16,19 @@ struct OnboardingView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("내 카드 혜택 모아보기")
-                        .font(.system(size: 12, weight: .bold))
+                        .typography(.caption3)
                         .foregroundStyle(CardyColor.Text.secondary)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(CardyColor.Background.muted, in: RoundedRectangle(cornerRadius: 6))
 
                     Text("내 카드 혜택,\n외우지 말고 꺼내 봐요")
-                        .font(.system(size: 24, weight: .bold))
+                        .typography(.title1)
                         .foregroundStyle(CardyColor.Text.primary)
                         .accessibilityAddTraits(.isHeader)
 
                     Text("카드만 고르면 할인과 월 한도가 보여요\n로그인도 카드 번호도 필요 없어요")
-                        .font(.system(size: 15))
+                        .typography(.body3)
                         .foregroundStyle(CardyColor.Text.secondary)
 
                     RoundedRectangle(cornerRadius: 12)
@@ -39,7 +39,7 @@ struct OnboardingView: View {
                         }
                         .overlay(alignment: .topLeading) {
                             Text("내 카드와 업종별 혜택 목록")
-                                .font(.system(size: 13))
+                                .typography(.caption2)
                                 .foregroundStyle(CardyColor.Text.secondary)
                                 .padding(15)
                         }
@@ -54,10 +54,11 @@ struct OnboardingView: View {
             VStack(spacing: 14) {
                 HStack(spacing: 0) {
                     Text("시작하면 ")
+                        .typography(.caption3)
                     LegalTextLink(page: .terms, onOpen: onOpenLegalPage)
                     Text("에 동의하게 돼요")
+                        .typography(.caption3)
                 }
-                .font(.system(size: 12))
                 .foregroundStyle(CardyColor.Text.secondary)
 
                 CTAButton("내 카드 추가하기", action: onAddCard)
