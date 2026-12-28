@@ -26,13 +26,13 @@ struct AddCardRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.name)
-                    .font(.system(size: 15, weight: .bold))
+                    .typography(.subtitle1)
                     .foregroundStyle(status == .registered ? Color(.tempSecondaryText) : Color(.tempText))
                     .lineLimit(1)
 
                 if let type = card.type {
                     Text(type)
-                        .font(.system(size: 12))
+                        .typography(.caption3)
                         .foregroundStyle(Color(.tempSecondaryText))
                 }
             }
@@ -55,7 +55,7 @@ struct AddCardRow: View {
     private var statusIndicator: some View {
         if status == .registered {
             Text("추가됨")
-                .font(.system(size: 12))
+                .typography(.caption3)
                 .foregroundStyle(Color(.tempSecondaryText))
         } else {
             Image(status == .selected ? .cardSelectionOn : .cardSelectionOff)

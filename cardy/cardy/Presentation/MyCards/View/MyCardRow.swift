@@ -17,7 +17,7 @@ struct MyCardRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.name)
-                    .font(.system(size: 16, weight: .bold))
+                    .typography(.subtitle1)
                     .foregroundStyle(Color(.tempText))
                     .lineLimit(1)
 
@@ -47,7 +47,7 @@ struct MyCardRow: View {
 
     private func cardCaption(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 12))
+            .typography(.caption3)
             .foregroundStyle(Color(.tempSecondaryText))
             .lineLimit(1)
     }

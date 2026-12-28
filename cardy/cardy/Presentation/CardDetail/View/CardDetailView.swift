@@ -34,7 +34,7 @@ struct CardDetailView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("이 카드의 혜택")
-                    .font(.system(size: 17, weight: .bold))
+                    .typography(.title4)
                     .accessibilityAddTraits(.isHeader)
                 if let limitBasis = card.limitBasis {
                     supportingText(limitBasis)
@@ -47,7 +47,6 @@ struct CardDetailView: View {
 
             if let notice = card.notice {
                 supportingText(notice)
-                    .lineSpacing(4)
             }
         }
     }
@@ -55,8 +54,8 @@ struct CardDetailView: View {
     private var removeButton: some View {
         Button(action: onRequestRemoval) {
             Text("이 카드 삭제하기")
-                .font(.system(size: 12))
                 .underline()
+                .typography(.caption3)
                 .foregroundStyle(Color(.tempSecondaryText))
                 .padding(.horizontal, 8)
                 .frame(minHeight: 44)
@@ -72,7 +71,7 @@ struct CardDetailView: View {
                 .frame(width: 150, height: 94)
 
             Text(card.name)
-                .font(.system(size: 17, weight: .bold))
+                .typography(.title4)
                 .accessibilityAddTraits(.isHeader)
 
             if let type = card.type {
@@ -88,7 +87,7 @@ struct CardDetailView: View {
 
     private func supportingText(_ label: String) -> some View {
         Text(label)
-            .font(.system(size: 12))
+            .typography(.caption3)
             .foregroundStyle(Color(.tempSecondaryText))
             .fixedSize(horizontal: false, vertical: true)
     }
