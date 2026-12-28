@@ -65,7 +65,7 @@ private struct TypographyModifier: ViewModifier {
             let font = UIFont(name: style.fontName, size: size) ?? .systemFont(ofSize: size)
             let nativeLineHeight = ceil(font.lineHeight * displayScale) / displayScale
             let extraSpacing = max(0, lineHeight - nativeLineHeight)
-            // SwiftUI adds line spacing between lines. Pad the first and last line by half the difference.
+
             text.lineSpacing(extraSpacing)
                 .padding(.vertical, extraSpacing / 2)
         }
