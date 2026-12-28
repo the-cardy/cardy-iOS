@@ -18,7 +18,7 @@ struct CardBenefitRow: View {
             if let conditions = benefit.conditions {
                 Text(conditions)
                     .typography(.caption3)
-                    .foregroundStyle(Color(.tempSecondaryText))
+                    .foregroundStyle(CardyColor.Text.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

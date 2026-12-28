@@ -18,7 +18,7 @@ struct MyCardRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.name)
                     .typography(.subtitle1)
-                    .foregroundStyle(Color(.tempText))
+                    .foregroundStyle(CardyColor.Text.primary)
                     .lineLimit(1)
 
                 if let type = card.type {
@@ -32,15 +32,15 @@ struct MyCardRow: View {
 
             Text(">")
                 .font(.system(size: 16))
-                .foregroundStyle(Color(.tempSecondaryText))
+                .foregroundStyle(CardyColor.Icon.default)
                 .accessibilityHidden(true)
         }
         .padding(14)
         .frame(minHeight: 80)
-        .background(Color(.tempBackground), in: RoundedRectangle(cornerRadius: 14))
+        .background(CardyColor.Background.default, in: RoundedRectangle(cornerRadius: 14))
         .overlay {
             RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(Color(.tempBorder), lineWidth: 1)
+                .strokeBorder(CardyColor.Border.default, lineWidth: 1)
         }
         .contentShape(Rectangle())
     }
@@ -48,7 +48,7 @@ struct MyCardRow: View {
     private func cardCaption(_ text: String) -> some View {
         Text(text)
             .typography(.caption3)
-            .foregroundStyle(Color(.tempSecondaryText))
+            .foregroundStyle(CardyColor.Text.secondary)
             .lineLimit(1)
     }
 }

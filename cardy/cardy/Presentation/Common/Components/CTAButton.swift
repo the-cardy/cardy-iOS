@@ -28,12 +28,16 @@ private struct CTAButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .typography(.subtitle1)
-            .foregroundStyle(isEnabled ? .white : Color(.tempSecondaryText))
+            .foregroundStyle(isEnabled ? CardyColor.Text.inverse : CardyColor.Text.disabled)
             .frame(maxWidth: .infinity, minHeight: 51)
             .background(
-                isEnabled ? Color.accentColor : Color(.tempSurface),
+                backgroundColor(isPressed: configuration.isPressed),
                 in: RoundedRectangle(cornerRadius: 12)
             )
-            .opacity(configuration.isPressed ? 0.85 : 1)
+    }
+
+    private func backgroundColor(isPressed: Bool) -> Color {
+        guard isEnabled else { return CardyColor.Action.disabled }
+        return isPressed ? CardyColor.Action.pressed : CardyColor.Action.primary
     }
 }

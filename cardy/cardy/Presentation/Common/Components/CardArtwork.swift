@@ -12,11 +12,11 @@ struct CardArtwork: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: 6)
-            .fill(Color(.tempSecondaryText))
+            .fill(CardyColor.Background.brand)
             .overlay {
                 Text(issuerName)
                     .typography(.caption3)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(CardyColor.Text.inverse)
             }
     }
 }

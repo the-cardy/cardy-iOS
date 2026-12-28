@@ -17,30 +17,30 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("내 카드 혜택 모아보기")
                         .typography(.caption3)
-                        .foregroundStyle(Color(.tempSecondaryText))
+                        .foregroundStyle(CardyColor.Text.secondary)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(Color(.tempSurface), in: RoundedRectangle(cornerRadius: 6))
+                        .background(CardyColor.Background.muted, in: RoundedRectangle(cornerRadius: 6))
 
                     Text("내 카드 혜택,\n외우지 말고 꺼내 봐요")
                         .typography(.title1)
-                        .foregroundStyle(Color(.tempText))
+                        .foregroundStyle(CardyColor.Text.primary)
                         .accessibilityAddTraits(.isHeader)
 
                     Text("카드만 고르면 할인과 월 한도가 보여요\n로그인도 카드 번호도 필요 없어요")
                         .typography(.body3)
-                        .foregroundStyle(Color(.tempSecondaryText))
+                        .foregroundStyle(CardyColor.Text.secondary)
 
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(Color(.tempSurface))
+                        .fill(CardyColor.Background.muted)
                         .overlay {
                             RoundedRectangle(cornerRadius: 12)
-                                .strokeBorder(Color(.tempBorder), lineWidth: 1)
+                                .strokeBorder(CardyColor.Border.default, lineWidth: 1)
                         }
                         .overlay(alignment: .topLeading) {
                             Text("내 카드와 업종별 혜택 목록")
                                 .typography(.caption2)
-                                .foregroundStyle(Color(.tempSecondaryText))
+                                .foregroundStyle(CardyColor.Text.secondary)
                                 .padding(15)
                         }
                         .frame(minHeight: 160, maxHeight: .infinity)
@@ -59,15 +59,15 @@ struct OnboardingView: View {
                     Text("에 동의하게 돼요")
                         .typography(.caption3)
                 }
-                .foregroundStyle(Color(.tempSecondaryText))
+                .foregroundStyle(CardyColor.Text.secondary)
 
                 CTAButton("내 카드 추가하기", action: onAddCard)
             }
             .padding(.horizontal, 26)
             .padding(.vertical, 8)
-            .background(Color(.tempBackground))
+            .background(CardyColor.Background.page)
         }
-        .background(Color(.tempBackground).ignoresSafeArea())
+        .background(CardyColor.Background.page.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 }
