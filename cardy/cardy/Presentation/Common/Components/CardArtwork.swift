@@ -15,7 +15,7 @@ struct CardArtwork: View {
             .fill(Color(.tempSecondaryText))
             .overlay {
                 Text(issuerName)
-                    .font(.caption2.bold())
+                    .typography(.caption3)
                     .foregroundStyle(.white)
             }
     }

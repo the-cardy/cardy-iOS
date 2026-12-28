@@ -19,7 +19,7 @@ struct MyCardsView: View {
                 header
 
                 Text("카드 \(cards.count)장 · 누르면 혜택을 볼 수 있어요")
-                    .font(.system(size: 13))
+                    .typography(.caption2)
                     .foregroundStyle(Color(.tempSecondaryText))
 
                 ForEach(cards, id: \.id) { card in
@@ -45,7 +45,7 @@ struct MyCardsView: View {
     private var header: some View {
         HStack {
             Text("내 카드")
-                .font(.system(size: 22, weight: .bold))
+                .typography(.title2)
                 .foregroundStyle(Color(.tempText))
                 .accessibilityAddTraits(.isHeader)
 
