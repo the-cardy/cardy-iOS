@@ -71,8 +71,10 @@ struct CardBenefitRow: View {
     }
 
     private func formattedDescription(_ description: String) -> String {
-        guard benefit.id == "SH-001-03", !dynamicTypeSize.isAccessibilitySize else { return description }
-        return description.replacingOccurrences(of: ", ", with: ",\n")
+        guard benefit.id == "SH-001-03",
+              !dynamicTypeSize.isAccessibilitySize,
+              let separator = description.range(of: ", ") else { return description }
+        return description.replacingCharacters(in: separator, with: "\n")
     }
 
     private func supportingText(_ text: String) -> some View {
