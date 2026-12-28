@@ -12,23 +12,25 @@ struct CardDetailHeader: View {
     var contentInset: CGFloat = 0
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 20) {
             CardArtwork(card: card, orientation: .landscape)
-                .frame(width: 150, height: 94)
+                .frame(width: 180, height: 114)
 
-            VStack(spacing: 2) {
-                Text(card.name)
-                    .typography(.title2)
-                    .foregroundStyle(CardyColor.Text.primary)
-                    .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 12) {
+                VStack(spacing: 2) {
+                    Text(card.name)
+                        .typography(.title2)
+                        .foregroundStyle(CardyColor.Text.primary)
+                        .accessibilityAddTraits(.isHeader)
 
-                if let type = card.type {
-                    supportingText(type)
+                    if let type = card.type {
+                        supportingText(type)
+                    }
                 }
-            }
 
-            if let baseline = card.baseline {
-                supportingText(baseline)
+                if let baseline = card.baseline {
+                    supportingText(baseline)
+                }
             }
         }
         .multilineTextAlignment(.center)
