@@ -74,9 +74,9 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
-            .background(CardyColor.Background.page)
+            .background(CardyColor.Background.default)
         }
-        .background(CardyColor.Background.page.ignoresSafeArea())
+        .background(CardyColor.Background.default.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 }

@@ -45,7 +45,7 @@ struct AddCardView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
-        .background(CardyColor.Background.page.ignoresSafeArea())
+        .background(CardyColor.Background.default.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if showsRegisterButton {
                 registerButton
@@ -133,7 +133,7 @@ struct AddCardView: View {
         .disabled(count == 0 || viewModel.isSaving)
         .padding(.horizontal, 20)
         .padding(.top, 8)
-        .background(CardyColor.Background.page)
+        .background(CardyColor.Background.default)
     }
 
     private func registerSelection() async {

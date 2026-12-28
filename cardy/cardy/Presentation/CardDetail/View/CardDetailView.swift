@@ -32,7 +32,7 @@ struct CardDetailView: View {
                 .frame(minHeight: geometry.size.height, alignment: .top)
             }
         }
-        .background(CardyColor.Background.page.ignoresSafeArea())
+        .background(CardyColor.Background.default.ignoresSafeArea())
         .modifier(TopNavigationBar(title: "카드 혜택"))
     }
 

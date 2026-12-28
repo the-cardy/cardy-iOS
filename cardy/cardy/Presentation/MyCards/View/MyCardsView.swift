@@ -38,7 +38,7 @@ struct MyCardsView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             legalLinks
         }
-        .background(CardyColor.Background.page.ignoresSafeArea())
+        .background(CardyColor.Background.default.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 
@@ -62,6 +62,6 @@ struct MyCardsView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(CardyColor.Background.page)
+        .background(CardyColor.Background.default)
     }
 }

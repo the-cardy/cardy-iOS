@@ -27,7 +27,7 @@ struct LegalWebView: View {
                             loadAttempt += 1
                         }
                     }
-                    .background(CardyColor.Background.page)
+                    .background(CardyColor.Background.default)
                 }
             }
             .modifier(TopNavigationBar(title: page.title))
