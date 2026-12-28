@@ -10,6 +10,8 @@ import SwiftUI
 struct LegalTextLink: View {
     let page: ExternalURLHandler.LegalPage
     let onOpen: (ExternalURLHandler.LegalPage) -> Void
+    var textStyle: Typography = .caption3
+    var textColor: Color = CardyColor.Text.secondary
 
     var body: some View {
         Button {
@@ -17,8 +19,8 @@ struct LegalTextLink: View {
         } label: {
             Text(page.title)
                 .underline()
-                .typography(.caption3)
-                .foregroundStyle(CardyColor.Text.secondary)
+                .typography(textStyle)
+                .foregroundStyle(textColor)
         }
         .buttonStyle(.plain)
     }
