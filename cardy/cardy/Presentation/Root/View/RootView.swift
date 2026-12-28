@@ -111,7 +111,8 @@ struct RootView: View {
             onRegistered: { cards in
                 viewModel.showRegisteredCards(cards)
                 path.removeAll()
-            }
+            },
+            onShowMyCards: { path.removeAll() }
         )
     }
 
