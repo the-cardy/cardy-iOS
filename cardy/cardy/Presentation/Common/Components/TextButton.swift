@@ -23,6 +23,7 @@ struct TextButton: View {
                 .typography(.body2)
                 .foregroundStyle(CardyColor.Text.tertiary)
                 .multilineTextAlignment(.center)
+                .padding(.vertical, 12)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }

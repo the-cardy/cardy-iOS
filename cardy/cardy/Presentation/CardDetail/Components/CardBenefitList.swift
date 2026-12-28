@@ -9,54 +9,48 @@ import SwiftUI
 
 struct CardBenefitList: View {
     let benefits: [Card.Benefit]
-    let limitBasis: String?
-    let notice: String?
-    var headingAndNoticeInset: CGFloat = 0
+    let contentInset: CGFloat
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             heading
-                .padding(.horizontal, headingAndNoticeInset)
+                .padding(.horizontal, contentInset)
 
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(benefits.enumerated()), id: \.element.id) { index, benefit in
-                    let kind = benefit.display?.kind
-                    let startsGroup = index == 0 || kind != benefits[index - 1].display?.kind
-
-                    if let kind, startsGroup {
-                        typeLabel(kind)
-                    }
-
-                    CardBenefitRow(benefit: benefit, showsSeparator: !startsGroup)
-                }
-            }
-
-            if let notice {
-                CardBenefitNotice(text: notice)
-                    .padding(.horizontal, headingAndNoticeInset)
-            }
+            benefitGroups
         }
     }
 
     private var heading: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("이 카드의 혜택")
-                    .typography(.title2)
-                    .foregroundStyle(CardyColor.Text.primary)
-                    .accessibilityAddTraits(.isHeader)
+        HStack(alignment: .bottom, spacing: 8) {
+            Text("이 카드의 혜택")
+                .typography(.title2)
+                .foregroundStyle(CardyColor.Text.primary)
+                .accessibilityAddTraits(.isHeader)
 
-                Text(benefits.count.formatted())
-                    .typography(.title4)
-                    .foregroundStyle(CardyColor.Text.tertiary)
-                    .accessibilityLabel("혜택 \(benefits.count)개")
-            }
+            Text(benefits.count.formatted())
+                .typography(.title4)
+                .foregroundStyle(CardyColor.Text.tertiary)
+                .accessibilityLabel("혜택 \(benefits.count)개")
+        }
+    }
 
-            if let limitBasis {
-                Text(limitBasis)
-                    .typography(.body3)
-                    .foregroundStyle(CardyColor.Text.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+    private var benefitGroups: some View {
+        let groups = Dictionary(grouping: benefits) { $0.display?.kind }
+        var seenKinds = Set<String?>()
+        let kinds = benefits.map { $0.display?.kind }.filter { seenKinds.insert($0).inserted }
+        let orderedKinds = kinds.filter { $0 != "추가 할인" } + kinds.filter { $0 == "추가 할인" }
+
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(orderedKinds, id: \.self) { kind in
+                if let kind {
+                    typeLabel(kind)
+                }
+
+                if let rows = groups[kind] {
+                    ForEach(rows, id: \.id) { benefit in
+                        CardBenefitRow(benefit: benefit, showsSeparator: benefit.id != rows.first?.id)
+                    }
+                }
             }
         }
     }
