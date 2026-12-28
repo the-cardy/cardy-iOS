@@ -41,7 +41,6 @@ struct MyCardsView: View {
                 .overlay(alignment: .trailing) {
                     AddCardButton(action: onAddCard)
                         .padding(.trailing, 2)
-                        .offset(y: -1)
                 }
 
             Text("카드 \(cards.count)장을 사용하고 있어요")
