@@ -13,14 +13,25 @@ struct UserDefaultsRegisteredCardRepository: RegisteredCardRepository {
         try storedIDs()
     }
 
-    func registerCards(ids: [String]) async throws {
+    @discardableResult
+    func registerCards(ids: [String]) async throws -> [String] {
         var registeredIDs = try storedIDs()
         var knownIDs = Set(registeredIDs)
         let newIDs = ids.filter { knownIDs.insert($0).inserted }
-        guard !newIDs.isEmpty else { return }
+        guard !newIDs.isEmpty else { return registeredIDs }
 
         registeredIDs.append(contentsOf: newIDs)
         defaults.set(registeredIDs, forKey: Self.storageKey)
+        return registeredIDs
+    }
+
+    func removeCard(id: String) async throws -> [String] {
+        let registeredIDs = try storedIDs()
+        let remainingIDs = registeredIDs.filter { $0 != id }
+        if remainingIDs.count != registeredIDs.count {
+            defaults.set(remainingIDs, forKey: Self.storageKey)
+        }
+        return remainingIDs
     }
 
     private func storedIDs() throws -> [String] {
