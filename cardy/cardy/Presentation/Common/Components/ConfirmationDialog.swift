@@ -19,7 +19,6 @@ struct ConfirmationDialog: View {
     var body: some View {
         ZStack {
             CardyColor.Background.scrim
-                .ignoresSafeArea()
                 .accessibilityHidden(true)
 
             VStack(spacing: 30) {
@@ -57,6 +56,7 @@ struct ConfirmationDialog: View {
             .padding(.horizontal, 24)
             .accessibilityElement(children: .contain)
         }
+        .ignoresSafeArea(.container)
     }
 
     private func actionLabel(_ title: String, foreground: Color, background: Color) -> some View {
