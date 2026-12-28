@@ -27,13 +27,13 @@ struct AddCardRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.name)
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(status == .registered ? Color(.tempSecondaryText) : Color(.tempText))
+                    .foregroundStyle(status == .registered ? CardyColor.Text.disabled : CardyColor.Text.primary)
                     .lineLimit(1)
 
                 if let type = card.type {
                     Text(type)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(.tempSecondaryText))
+                        .foregroundStyle(status == .registered ? CardyColor.Text.disabled : CardyColor.Text.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -43,7 +43,15 @@ struct AddCardRow: View {
         .padding(.leading, 13)
         .padding(.trailing, 15)
         .frame(minHeight: status == .selected ? 62 : 60)
-        .background(Color(.tempBackground), in: RoundedRectangle(cornerRadius: 12))
+        .background {
+            let shape = RoundedRectangle(cornerRadius: 12)
+            shape.fill(CardyColor.Background.default)
+                .overlay {
+                    if status == .selected {
+                        shape.fill(CardyColor.Background.selected)
+                    }
+                }
+        }
         .overlay {
             RoundedRectangle(cornerRadius: 12)
                 .strokeBorder(borderColor, lineWidth: status == .selected ? 2 : 1)
@@ -56,10 +64,12 @@ struct AddCardRow: View {
         if status == .registered {
             Text("추가됨")
                 .font(.system(size: 12))
-                .foregroundStyle(Color(.tempSecondaryText))
+                .foregroundStyle(CardyColor.Text.secondary)
         } else {
             Image(status == .selected ? .cardSelectionOn : .cardSelectionOff)
+                .renderingMode(.template)
                 .resizable()
+                .foregroundStyle(status == .selected ? CardyColor.Icon.brand : CardyColor.Border.strong)
                 .frame(width: 22, height: 22)
                 .accessibilityHidden(true)
         }
@@ -67,9 +77,9 @@ struct AddCardRow: View {
 
     private var borderColor: Color {
         switch status {
-        case .available: Color(.tempBorder)
-        case .selected: Color(.tempText)
-        case .registered: Color(.tempBorder).opacity(0.45)
+        case .available: CardyColor.Border.default
+        case .selected: CardyColor.Border.focus
+        case .registered: CardyColor.Border.subtle
         }
     }
 }

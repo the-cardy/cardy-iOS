@@ -21,7 +21,7 @@ struct AddCardView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(viewModel.hasRegisteredAllCards ? "카드를 모두 추가했어요" : "추가할 카드를 골라 주세요")
                         .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(Color(.tempText))
+                        .foregroundStyle(CardyColor.Text.primary)
                         .accessibilityAddTraits(.isHeader)
 
                     searchField(query: $viewModel.searchQuery)
@@ -39,7 +39,7 @@ struct AddCardView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
-        .background(Color(.tempBackground).ignoresSafeArea())
+        .background(CardyColor.Background.page.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if showsRegisterButton {
                 registerButton
@@ -58,10 +58,10 @@ struct AddCardView: View {
             TextField(
                 "카드사나 카드 이름 검색",
                 text: query,
-                prompt: Text("카드사나 카드 이름 검색").foregroundStyle(Color(.tempSecondaryText))
+                prompt: Text("카드사나 카드 이름 검색").foregroundStyle(CardyColor.Text.tertiary)
             )
             .font(.system(size: 14))
-            .foregroundStyle(Color.accentColor)
+            .foregroundStyle(CardyColor.Text.brand)
             .focused($isSearchFocused)
             .submitLabel(.search)
             .onSubmit { isSearchFocused = false }
@@ -75,7 +75,7 @@ struct AddCardView: View {
                         .renderingMode(.template)
                         .resizable()
                         .frame(width: 17, height: 17)
-                        .foregroundStyle(Color(.tempSecondaryText))
+                        .foregroundStyle(CardyColor.Icon.default)
                         .frame(width: 38, height: 41)
                         .contentShape(Rectangle())
                 }
@@ -87,7 +87,7 @@ struct AddCardView: View {
         .padding(.leading, 14)
         .padding(.trailing, 3)
         .frame(minHeight: 41)
-        .background(Color(.tempSurface), in: RoundedRectangle(cornerRadius: 10))
+        .background(CardyColor.Background.muted, in: RoundedRectangle(cornerRadius: 10))
     }
 
     @ViewBuilder
@@ -97,7 +97,7 @@ struct AddCardView: View {
         if viewModel.loadFailed {
             VStack(spacing: 12) {
                 Text("다시 시도해 주세요")
-                    .foregroundStyle(Color(.tempSecondaryText))
+                    .foregroundStyle(CardyColor.Text.secondary)
                 Button("다시 시도") {
                     readAttempt += 1
                 }
@@ -107,7 +107,7 @@ struct AddCardView: View {
         } else if visibleCards.isEmpty && !viewModel.cards.isEmpty {
             Text("검색 결과가 없어요")
                 .font(.system(size: 15))
-                .foregroundStyle(Color(.tempSecondaryText))
+                .foregroundStyle(CardyColor.Text.secondary)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 100)
                 .onTapGesture { isSearchFocused = false }
@@ -115,7 +115,7 @@ struct AddCardView: View {
             if !viewModel.hasRegisteredAllCards {
                 Text("여러 장 고를 수 있어요")
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(Color(.tempSecondaryText))
+                    .foregroundStyle(CardyColor.Text.secondary)
             }
 
             VStack(spacing: 10) {
@@ -160,7 +160,7 @@ struct AddCardView: View {
         .disabled(count == 0 || viewModel.isSaving)
         .padding(.horizontal, 22)
         .padding(.vertical, 8)
-        .background(Color(.tempBackground))
+        .background(CardyColor.Background.page)
     }
 
     private func registerSelection() async {

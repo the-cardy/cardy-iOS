@@ -21,16 +21,16 @@ struct CardRemovalConfirmation: View {
             VStack(spacing: 20) {
                 Text("내 카드에서 삭제할까요?")
                     .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(Color(.tempText))
+                    .foregroundStyle(CardyColor.Text.primary)
                     .accessibilityAddTraits(.isHeader)
 
                 HStack(spacing: 8) {
                     Button(role: .cancel, action: onCancel) {
-                        actionLabel("취소", foreground: Color(.tempText), background: Color(.tempSurface))
+                        actionLabel("취소", foreground: CardyColor.Text.primary, background: CardyColor.Background.muted)
                     }
 
                     Button(role: .destructive, action: onRemove) {
-                        actionLabel("삭제", foreground: .white, background: Color.accentColor)
+                        actionLabel("삭제", foreground: CardyColor.Text.inverse, background: CardyColor.Action.primary)
                     }
                 }
                 .buttonStyle(.plain)
@@ -39,7 +39,7 @@ struct CardRemovalConfirmation: View {
             .padding(.top, 24)
             .padding([.horizontal, .bottom], 16)
             .frame(maxWidth: 295)
-            .background(Color(.tempBackground), in: RoundedRectangle(cornerRadius: 16))
+            .background(CardyColor.Background.default, in: RoundedRectangle(cornerRadius: 16))
             .padding(.horizontal, 24)
             .accessibilityElement(children: .contain)
         }

@@ -18,7 +18,7 @@ struct LegalTextLink: View {
             Text(page.title)
                 .underline()
                 .font(.system(size: 12))
-                .foregroundStyle(Color(.tempSecondaryText))
+                .foregroundStyle(CardyColor.Text.secondary)
         }
         .buttonStyle(.plain)
     }

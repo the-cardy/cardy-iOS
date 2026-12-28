@@ -41,7 +41,7 @@ struct RootView: View {
             Group {
                 switch viewModel.screen {
                 case .checkingRegistration:
-                    Color.clear
+                    CardyColor.Background.page.ignoresSafeArea()
                 case .onboarding:
                     OnboardingView(onAddCard: openAddCard, onOpenLegalPage: openLegalPage)
                 case .myCards(let cards):
@@ -57,12 +57,15 @@ struct RootView: View {
                 case .readFailed:
                     VStack(spacing: 16) {
                         Text("다시 시도해 주세요")
+                            .foregroundStyle(CardyColor.Text.primary)
                         Button("다시 시도") {
                             readAttempt += 1
                         }
                         .buttonStyle(.borderedProminent)
                     }
                     .padding()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(CardyColor.Background.page.ignoresSafeArea())
                 }
             }
             .navigationDestination(for: Destination.self) { destination in

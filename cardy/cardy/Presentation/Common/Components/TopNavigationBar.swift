@@ -16,7 +16,7 @@ struct TopNavigationBar: ViewModifier {
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
             .toolbar(.visible, for: .navigationBar)
-            .toolbarBackground(Color(.tempBackground), for: .navigationBar)
+            .toolbarBackground(CardyColor.Background.page, for: .navigationBar)
             .toolbar {
                 let backItem = ToolbarItem(placement: .topBarLeading) {
                     BackButton()
@@ -40,7 +40,7 @@ struct TopNavigationBar: ViewModifier {
                 Image(.navigationBack)
                     .renderingMode(.template)
                     .flipsForRightToLeftLayoutDirection(true)
-                    .foregroundStyle(Color(.tempText))
+                    .foregroundStyle(CardyColor.Icon.default)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
