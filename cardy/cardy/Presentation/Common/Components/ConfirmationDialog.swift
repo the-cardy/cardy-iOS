@@ -11,7 +11,7 @@ struct ConfirmationDialog: View {
     let title: String
     var cancelTitle = "취소"
     let confirmTitle: String
-    var confirmRole: ButtonRole? = nil
+    var confirmRole: ButtonRole?
     var isProcessing = false
     let onCancel: () -> Void
     let onConfirm: () -> Void
