@@ -104,6 +104,46 @@ final class cardyUITests: XCTestCase {
     }
 
     @MainActor
+    func testSearchFieldAcceptsInputAfterTappingSearchIcon() {
+        let app = appWithIsolatedRegistration()
+        app.launch()
+        app.buttons["내 카드 추가하기"].tap()
+
+        let search = app.textFields["카드사나 카드 이름 검색"]
+        let mrLife = app.buttons["add-card-row-SH-001"]
+        let nori = app.buttons["add-card-row-KB-001"]
+        let register = app.buttons["추가하기"]
+        XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
+        XCTAssertTrue(nori.exists)
+        XCTAssertTrue(register.exists)
+
+        search.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
+            .withOffset(CGVector(dx: -21, dy: 0)).tap()
+        XCTAssertTrue(register.waitForNonExistence(timeout: 3))
+        search.typeText("mr life")
+        XCTAssertEqual(search.value as? String, "mr life")
+        XCTAssertTrue(mrLife.exists)
+        XCTAssertFalse(nori.exists)
+
+        app.buttons["검색어 지우기"].tap()
+        XCTAssertTrue(nori.exists)
+        search.typeText("nori")
+        XCTAssertEqual(search.value as? String, "nori")
+
+        search.typeText("\n")
+        XCTAssertTrue(register.waitForExistence(timeout: 5))
+        app.buttons["검색어 지우기"].tap()
+        search.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0))
+            .withOffset(CGVector(dx: 0, dy: -7)).tap()
+        XCTAssertTrue(register.waitForNonExistence(timeout: 3))
+        search.typeText("kb")
+        XCTAssertTrue(nori.exists)
+        XCTAssertFalse(mrLife.exists)
+        search.typeText("\n")
+        XCTAssertTrue(register.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testSearchSelectionAndRegistrationSurviveAppRelaunch() {
         let app = appWithIsolatedRegistration()
         app.launch()
@@ -122,13 +162,17 @@ final class cardyUITests: XCTestCase {
         search.tap()
         search.typeText("missing")
         XCTAssertTrue(app.staticTexts["검색 결과가 없어요"].exists)
+        XCTAssertTrue(app.staticTexts["다음 업데이트에서 추가될 예정이에요"].exists)
         XCTAssertFalse(app.buttons["1장 추가하기"].exists)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52)).tap()
-        XCTAssertTrue(app.buttons["1장 추가하기"].waitForExistence(timeout: 5))
+        let disabledRegister = app.buttons["추가하기"]
+        XCTAssertTrue(disabledRegister.waitForExistence(timeout: 5))
+        XCTAssertFalse(disabledRegister.isEnabled)
         capture(app, name: "Card add — no results")
         clearSearch.tap()
         XCTAssertFalse(clearSearch.exists)
         XCTAssertTrue(kbRow.exists)
+        XCTAssertTrue(app.buttons["1장 추가하기"].isEnabled)
         search.tap()
         search.typeText("mr life")
         XCTAssertTrue(shRow.exists)
@@ -181,7 +225,12 @@ final class cardyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["카드를 모두 추가했어요"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["추가하기"].exists)
         XCTAssertTrue(app.textFields["카드사나 카드 이름 검색"].isEnabled)
+        let showMyCards = app.buttons["내 카드 보기"]
+        XCTAssertTrue(showMyCards.isHittable)
         capture(app, name: "Card add — all registered")
+        showMyCards.tap()
+        XCTAssertTrue(app.staticTexts["내 카드"].waitForExistence(timeout: 5))
+        XCTAssertFalse(showMyCards.exists)
     }
 
     @MainActor
