@@ -1,3 +1,10 @@
+//
+//  Card.swift
+//  cardy
+//
+//  Created by Seoyoung Lee on 12/23/26.
+//
+
 struct Card: Decodable, Hashable {
     let id: String
     let name: String

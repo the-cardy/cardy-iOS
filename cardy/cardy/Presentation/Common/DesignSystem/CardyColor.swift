@@ -1,3 +1,10 @@
+//
+//  CardyColor.swift
+//  cardy
+//
+//  Created by Seoyoung Lee on 12/28/26.
+//
+
 import SwiftUI
 
 enum CardyColor {
