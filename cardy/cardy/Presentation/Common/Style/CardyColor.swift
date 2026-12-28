@@ -1,6 +1,45 @@
 import SwiftUI
 
 enum CardyColor {
+    enum Action {
+        static let primary = Primary.blue500
+        static let pressed = Primary.blue600
+        static let disabled = Neutral.gray50
+        static let accent = Primary.blue300
+    }
+
+    enum Text {
+        static let primary = Neutral.gray900
+        static let secondary = Neutral.gray500
+        static let tertiary = Neutral.gray400
+        static let disabled = Neutral.gray200
+        static let brand = Primary.blue500
+        static let inverse = Base.white
+    }
+
+    enum Background {
+        static let page = Base.background
+        static let `default` = Base.white
+        static let subtle = Neutral.gray10
+        static let muted = Neutral.gray30
+        static let brand = Primary.blue900
+        static let selected = Primary.blue300.opacity(0.15)
+    }
+
+    enum Border {
+        static let subtle = Neutral.gray50
+        static let `default` = Neutral.gray70
+        static let strong = Neutral.gray300
+        static let focus = Primary.blue500
+    }
+
+    enum Icon {
+        static let `default` = Neutral.gray600
+        static let subtle = Neutral.gray300
+        static let brand = Primary.blue500
+        static let inverse = Base.white
+    }
+
     private enum Base {
         static let white = color(0xFFFFFF)
         static let black = color(0x000000)
