@@ -48,7 +48,6 @@ enum CardyColor {
 
     private enum Primary {
         static let blue300 = color(0x7C92FF)
-        // Share the color asset with the app's native control tint.
         static let blue500 = Color(.brandBlue500)
         static let blue600 = color(0x2A4AED)
         static let blue900 = color(0x141E55)
