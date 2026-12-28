@@ -12,7 +12,7 @@ struct MyCardRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            CardArtwork(issuerName: card.issuer.name)
+            CardArtwork(card: card, orientation: .portrait)
                 .frame(width: 64, height: 40)
 
             VStack(alignment: .leading, spacing: 2) {

@@ -67,7 +67,7 @@ struct CardDetailView: View {
 
     private var cardHeader: some View {
         VStack(spacing: 8) {
-            CardArtwork(issuerName: card.issuer.name)
+            CardArtwork(card: card, orientation: .landscape)
                 .frame(width: 150, height: 94)
 
             Text(card.name)
