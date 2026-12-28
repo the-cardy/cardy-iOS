@@ -29,10 +29,13 @@ private struct CTAButtonStyle: ButtonStyle {
         configuration.label
             .typography(.subtitle1)
             .foregroundStyle(isEnabled ? CardyColor.Text.inverse : CardyColor.Text.disabled)
-            .frame(maxWidth: .infinity, minHeight: 51)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 16)
+            .frame(maxWidth: .infinity, minHeight: 56)
             .background(
                 backgroundColor(isPressed: configuration.isPressed),
-                in: RoundedRectangle(cornerRadius: 12)
+                in: RoundedRectangle(cornerRadius: 16)
             )
     }
 

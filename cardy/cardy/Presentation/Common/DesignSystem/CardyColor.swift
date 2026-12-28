@@ -24,6 +24,7 @@ enum CardyColor {
         static let muted = Neutral.gray30
         static let brand = Primary.blue900
         static let selected = Primary.blue300.opacity(0.15)
+        static let scrim = Neutral.gray900.opacity(0.5)
     }
 
     enum Border {

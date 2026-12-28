@@ -24,7 +24,13 @@ struct AddCardView: View {
                         .foregroundStyle(CardyColor.Text.primary)
                         .accessibilityAddTraits(.isHeader)
 
-                    searchField(query: $viewModel.searchQuery)
+                    SearchField(
+                        placeholder: "카드사나 카드 이름 검색",
+                        query: $viewModel.searchQuery,
+                        focus: $isSearchFocused,
+                        isInputDisabled: viewModel.loadFailed || viewModel.isSaving,
+                        isClearDisabled: viewModel.isSaving
+                    )
                     results
                 }
                 .padding(.horizontal, 22)
@@ -39,7 +45,7 @@ struct AddCardView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
-        .background(CardyColor.Background.page.ignoresSafeArea())
+        .background(CardyColor.Background.default.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if showsRegisterButton {
                 registerButton
@@ -51,43 +57,6 @@ struct AddCardView: View {
         .alert("다시 시도해 주세요", isPresented: $showSaveError) {
             Button("확인", role: .cancel) {}
         }
-    }
-
-    private func searchField(query: Binding<String>) -> some View {
-        HStack(spacing: 8) {
-            TextField(
-                "카드사나 카드 이름 검색",
-                text: query,
-                prompt: Text("카드사나 카드 이름 검색").foregroundStyle(CardyColor.Text.tertiary)
-            )
-            .typography(.body3)
-            .foregroundStyle(CardyColor.Text.brand)
-            .focused($isSearchFocused)
-            .submitLabel(.search)
-            .onSubmit { isSearchFocused = false }
-            .disabled(viewModel.loadFailed || viewModel.isSaving)
-
-            if !viewModel.searchQuery.isEmpty {
-                Button {
-                    viewModel.searchQuery = ""
-                } label: {
-                    Image(.cardSearchClear)
-                        .renderingMode(.template)
-                        .resizable()
-                        .frame(width: 17, height: 17)
-                        .foregroundStyle(CardyColor.Icon.default)
-                        .frame(width: 38, height: 41)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("검색어 지우기")
-                .disabled(viewModel.isSaving)
-            }
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, 3)
-        .frame(minHeight: 41)
-        .background(CardyColor.Background.muted, in: RoundedRectangle(cornerRadius: 10))
     }
 
     @ViewBuilder
@@ -162,9 +131,9 @@ struct AddCardView: View {
             Task { await registerSelection() }
         }
         .disabled(count == 0 || viewModel.isSaving)
-        .padding(.horizontal, 22)
-        .padding(.vertical, 8)
-        .background(CardyColor.Background.page)
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .background(CardyColor.Background.default)
     }
 
     private func registerSelection() async {

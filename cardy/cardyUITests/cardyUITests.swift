@@ -33,7 +33,12 @@ final class cardyUITests: XCTestCase {
         addCardButton.tap()
 
         XCTAssertTrue(app.staticTexts["추가할 카드를 골라 주세요"].waitForExistence(timeout: 5))
-        app.buttons["뒤로가기"].tap()
+        let backButton = app.buttons["뒤로가기"]
+        XCTAssertTrue(backButton.isHittable)
+        XCTAssertEqual(backButton.frame.minX - app.frame.minX, 6, accuracy: 1)
+        XCTAssertEqual(backButton.frame.width, 44, accuracy: 1)
+        XCTAssertEqual(backButton.frame.height, 44, accuracy: 1)
+        backButton.tap()
 
         XCTAssertTrue(addCardButton.waitForExistence(timeout: 5))
     }
@@ -106,8 +111,10 @@ final class cardyUITests: XCTestCase {
 
         let kbRow = app.buttons["add-card-row-KB-001"]
         let shRow = app.buttons["add-card-row-SH-001"]
+        let clearSearch = app.buttons["검색어 지우기"]
         XCTAssertTrue(kbRow.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["추가하기"].isEnabled)
+        XCTAssertFalse(clearSearch.exists)
         capture(app, name: "Card add — initial")
 
         kbRow.tap()
@@ -119,7 +126,9 @@ final class cardyUITests: XCTestCase {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52)).tap()
         XCTAssertTrue(app.buttons["1장 추가하기"].waitForExistence(timeout: 5))
         capture(app, name: "Card add — no results")
-        app.buttons["검색어 지우기"].tap()
+        clearSearch.tap()
+        XCTAssertFalse(clearSearch.exists)
+        XCTAssertTrue(kbRow.exists)
         search.tap()
         search.typeText("mr life")
         XCTAssertTrue(shRow.exists)
@@ -128,7 +137,7 @@ final class cardyUITests: XCTestCase {
 
         let register = app.buttons["2장 추가하기"]
         XCTAssertTrue(register.waitForExistence(timeout: 5))
-        app.buttons["검색어 지우기"].tap()
+        clearSearch.tap()
         capture(app, name: "Card add — selected")
         register.tap()
         assertAddedCards(app)
@@ -217,25 +226,33 @@ final class cardyUITests: XCTestCase {
         capture(app, name: "MVP — my cards after relaunch")
         mrLife.tap()
 
-        let detailBar = app.navigationBars["카드 혜택"]
-        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        let detailTitle = app.staticTexts["카드 혜택"]
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["지난달 실적이 30만원 이상이면 받을 수 있어요"].exists)
         XCTAssertTrue(app.staticTexts["이 카드의 혜택"].exists)
+        XCTAssertTrue(app.staticTexts["정률 할인"].exists)
+        XCTAssertTrue(app.staticTexts["공과금·통신"].exists)
+        XCTAssertTrue(app.staticTexts["월 최대 3,000원"].firstMatch.exists)
         capture(app, name: "Card detail — Mr.Life")
         app.buttons["뒤로가기"].tap()
         XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
         mrLife.tap()
-        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
 
         let removeCard = app.buttons["이 카드 삭제하기"]
         let confirmation = app.staticTexts["내 카드에서 삭제할까요?"]
+        let noticeSource = app.staticTexts["2026.12.23 카드사 공식 안내 기준이에요."]
+        for _ in 0..<4 where !removeCard.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(noticeSource.isHittable)
         removeCard.tap()
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         capture(app, name: "Card detail — removal confirmation")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.24)).tap()
         XCTAssertTrue(confirmation.exists)
         app.buttons["취소"].tap()
-        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
         XCTAssertFalse(confirmation.exists)
 
         removeCard.tap()
@@ -249,9 +266,16 @@ final class cardyUITests: XCTestCase {
         XCTAssertTrue(nori.waitForExistence(timeout: 5))
         XCTAssertFalse(mrLife.exists)
         nori.tap()
-        XCTAssertTrue(detailBar.waitForExistence(timeout: 5))
-        app.swipeUp()
-        XCTAssertTrue(app.staticTexts["KB Pay 결제 2% 추가 할인"].isHittable)
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
+        let extraBenefit = app.staticTexts["KB Pay 결제"]
+        for _ in 0..<6 where !extraBenefit.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(extraBenefit.isHittable)
+        XCTAssertTrue(app.staticTexts["추가 2%"].isHittable)
+        for _ in 0..<3 where !removeCard.isHittable {
+            app.swipeUp()
+        }
         removeCard.tap()
         app.buttons["삭제"].tap()
 
@@ -304,7 +328,7 @@ final class cardyUITests: XCTestCase {
         let link = app.buttons[title]
         XCTAssertTrue(link.waitForExistence(timeout: 5))
         link.tap()
-        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 5))
         XCTAssertEqual(app.state, .runningForeground)
         app.buttons["뒤로가기"].tap()

@@ -38,7 +38,7 @@ struct MyCardsView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             legalLinks
         }
-        .background(CardyColor.Background.page.ignoresSafeArea())
+        .background(CardyColor.Background.default.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 
@@ -51,15 +51,7 @@ struct MyCardsView: View {
 
             Spacer()
 
-            Button(action: onAddCard) {
-                Text("+")
-                    .font(.system(size: 26))
-                    .foregroundStyle(CardyColor.Icon.brand)
-                    .frame(width: 44, height: 44, alignment: .trailing)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("내 카드 추가")
+            AddCardButton(action: onAddCard)
         }
     }
 
@@ -70,6 +62,6 @@ struct MyCardsView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(CardyColor.Background.page)
+        .background(CardyColor.Background.default)
     }
 }

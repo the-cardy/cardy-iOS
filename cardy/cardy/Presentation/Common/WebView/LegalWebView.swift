@@ -27,7 +27,7 @@ struct LegalWebView: View {
                             loadAttempt += 1
                         }
                     }
-                    .background(CardyColor.Background.page)
+                    .background(CardyColor.Background.default)
                 }
             }
             .modifier(TopNavigationBar(title: page.title))
@@ -37,8 +37,8 @@ struct LegalWebView: View {
         let url: URL
         @Binding var loadFailed: Bool
 
-        func makeCoordinator() -> Coordinator {
-            Coordinator(loadFailed: $loadFailed)
+        func makeCoordinator() -> WebNavigationDelegate {
+            WebNavigationDelegate(loadFailed: $loadFailed)
         }
 
         func makeUIView(context: Context) -> WKWebView {
@@ -49,21 +49,25 @@ struct LegalWebView: View {
         }
 
         func updateUIView(_ webView: WKWebView, context: Context) {}
+    }
 
-        final class Coordinator: NSObject, WKNavigationDelegate {
-            @Binding var loadFailed: Bool
+    private final class WebNavigationDelegate: NSObject, WKNavigationDelegate {
+        @Binding var loadFailed: Bool
 
-            init(loadFailed: Binding<Bool>) {
-                _loadFailed = loadFailed
-            }
+        init(loadFailed: Binding<Bool>) {
+            _loadFailed = loadFailed
+        }
 
-            func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-                loadFailed = (error as NSError).code != NSURLErrorCancelled
-            }
+        func webView(
+            _ webView: WKWebView,
+            didFailProvisionalNavigation navigation: WKNavigation!,
+            withError error: Error
+        ) {
+            loadFailed = (error as NSError).code != NSURLErrorCancelled
+        }
 
-            func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-                loadFailed = (error as NSError).code != NSURLErrorCancelled
-            }
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            loadFailed = (error as NSError).code != NSURLErrorCancelled
         }
     }
 }

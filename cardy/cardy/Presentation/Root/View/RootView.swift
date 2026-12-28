@@ -41,7 +41,7 @@ struct RootView: View {
             Group {
                 switch viewModel.screen {
                 case .checkingRegistration:
-                    CardyColor.Background.page.ignoresSafeArea()
+                    CardyColor.Background.default.ignoresSafeArea()
                 case .onboarding:
                     OnboardingView(onAddCard: openAddCard, onOpenLegalPage: openLegalPage)
                 case .myCards(let cards):
@@ -65,7 +65,7 @@ struct RootView: View {
                     }
                     .padding()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(CardyColor.Background.page.ignoresSafeArea())
+                    .background(CardyColor.Background.default.ignoresSafeArea())
                 }
             }
             .navigationDestination(for: Destination.self) { destination in
@@ -84,10 +84,13 @@ struct RootView: View {
         .accessibilityHidden(cardAwaitingRemoval != nil)
         .overlay {
             if let cardAwaitingRemoval {
-                CardRemovalConfirmation(
-                    isRemoving: isRemovingCard,
+                ConfirmationDialog(
+                    title: "내 카드에서 삭제할까요?",
+                    confirmTitle: "삭제",
+                    confirmRole: .destructive,
+                    isProcessing: isRemovingCard,
                     onCancel: { self.cardAwaitingRemoval = nil },
-                    onRemove: { removeCard(cardAwaitingRemoval) }
+                    onConfirm: { removeCard(cardAwaitingRemoval) }
                 )
             }
         }
