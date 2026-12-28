@@ -84,10 +84,13 @@ struct RootView: View {
         .accessibilityHidden(cardAwaitingRemoval != nil)
         .overlay {
             if let cardAwaitingRemoval {
-                CardRemovalConfirmation(
-                    isRemoving: isRemovingCard,
+                ConfirmationDialog(
+                    title: "내 카드에서 삭제할까요?",
+                    confirmTitle: "삭제",
+                    confirmRole: .destructive,
+                    isProcessing: isRemovingCard,
                     onCancel: { self.cardAwaitingRemoval = nil },
-                    onRemove: { removeCard(cardAwaitingRemoval) }
+                    onConfirm: { removeCard(cardAwaitingRemoval) }
                 )
             }
         }
