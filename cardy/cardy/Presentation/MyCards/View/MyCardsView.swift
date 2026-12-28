@@ -15,53 +15,71 @@ struct MyCardsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 30) {
                 header
-
-                Text("카드 \(cards.count)장 · 누르면 혜택을 볼 수 있어요")
-                    .typography(.caption2)
-                    .foregroundStyle(CardyColor.Text.secondary)
-
-                ForEach(cards, id: \.id) { card in
-                    Button {
-                        onOpenCard(card)
-                    } label: {
-                        MyCardRow(card: card)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("my-card-\(card.id)")
-                }
+                cardList
             }
-            .padding(.horizontal, 22)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 20)
+            .padding(.top, 33)
+            .padding(.bottom, 8)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             legalLinks
         }
-        .background(CardyColor.Background.default.ignoresSafeArea())
+        .background(CardyColor.Background.page.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 
     private var header: some View {
-        HStack {
+        VStack(alignment: .leading, spacing: 1) {
             Text("내 카드")
-                .typography(.title2)
+                .typography(.title1)
                 .foregroundStyle(CardyColor.Text.primary)
                 .accessibilityAddTraits(.isHeader)
+                .padding(.trailing, 48)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .overlay(alignment: .trailing) {
+                    AddCardButton(action: onAddCard)
+                        .padding(.trailing, 2)
+                        .offset(y: -1)
+                }
 
-            Spacer()
+            Text("카드 \(cards.count)장을 사용하고 있어요")
+                .typography(.caption2)
+                .foregroundStyle(CardyColor.Text.tertiary)
+        }
+    }
 
-            AddCardButton(action: onAddCard)
+    private var cardList: some View {
+        VStack(spacing: 10) {
+            ForEach(cards, id: \.id) { card in
+                Button {
+                    onOpenCard(card)
+                } label: {
+                    MyCardRow(card: card)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("my-card-\(card.id)")
+            }
         }
     }
 
     private var legalLinks: some View {
-        HStack(spacing: 20) {
-            LegalTextLink(page: .privacyPolicy, onOpen: onOpenLegalPage)
-            LegalTextLink(page: .terms, onOpen: onOpenLegalPage)
+        HStack(spacing: 24) {
+            LegalTextLink(
+                page: .privacyPolicy,
+                onOpen: onOpenLegalPage,
+                textColor: CardyColor.Text.tertiary
+            )
+            LegalTextLink(
+                page: .terms,
+                onOpen: onOpenLegalPage,
+                textColor: CardyColor.Text.tertiary
+            )
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .background(CardyColor.Background.default)
+        .padding(.top, 8)
+        .padding(.bottom, 16)
+        .background(CardyColor.Background.page)
     }
 }
