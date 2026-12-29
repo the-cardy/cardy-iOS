@@ -10,22 +10,27 @@ import SwiftUI
 struct CardDetailView: View {
     let card: Card
     let onRequestRemoval: () -> Void
-    private let contentInset: CGFloat = 22
+    private let contentInset: CGFloat = 20
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 0) {
                     CardDetailHeader(card: card, contentInset: contentInset)
-                    CardBenefitList(
-                        benefits: card.benefits,
-                        limitBasis: card.limitBasis,
-                        notice: card.notice,
-                        headingAndNoticeInset: contentInset
-                    )
+                    CardBenefitList(benefits: card.benefits, contentInset: contentInset)
+                        .padding(.top, 24)
+
+                    if let notice = card.notice {
+                        CardBenefitNotice(text: notice)
+                            .padding(.horizontal, contentInset)
+                            .padding(.top, 20)
+                    }
+
                     Spacer(minLength: 0)
                     removeButton
                         .padding(.horizontal, contentInset)
+                        .padding(.top, 16)
+                        .padding(.bottom, 25)
                 }
                 .foregroundStyle(CardyColor.Text.primary)
                 .frame(minHeight: geometry.size.height, alignment: .top)

@@ -39,7 +39,7 @@ struct CardDetailHeader: View {
         .padding(.vertical, 24)
         .background {
             LinearGradient(
-                colors: [CardyColor.Background.default, CardyColor.Action.accent.opacity(0.16)],
+                colors: [CardyColor.Action.accent.opacity(0.04), CardyColor.Action.accent.opacity(0.16)],
                 startPoint: .top,
                 endPoint: .bottom
             )

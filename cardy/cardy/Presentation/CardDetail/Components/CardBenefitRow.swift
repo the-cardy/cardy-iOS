@@ -15,11 +15,18 @@ struct CardBenefitRow: View {
 
     var body: some View {
         let display = benefit.display
-        let description = display == nil ? benefit.conditions : display?.description
+        let showsLimitUnderName = benefit.id == "WR-001-05" && display?.description == nil
+        let description = if let display {
+            showsLimitUnderName ? display.limit : display.description
+        } else {
+            benefit.conditions
+        }
+        let limit = showsLimitUnderName ? nil : display?.limit
         let stacksContent = dynamicTypeSize.isAccessibilitySize
+        let alignsColumnsAtTop = description != nil && limit != nil
         let layout = stacksContent
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 8))
+            : AnyLayout(HStackLayout(alignment: alignsColumnsAtTop ? .top : .center, spacing: 8))
 
         layout {
             VStack(alignment: .leading, spacing: 4) {
@@ -29,9 +36,11 @@ struct CardBenefitRow: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let description {
-                    supportingText(description)
+                    supportingText(formattedDescription(description))
+                        .accessibilityLabel(description)
                 }
             }
+            .padding(.top, stacksContent ? 0 : 1)
             .frame(maxWidth: .infinity, alignment: .leading)
 
             if let display {
@@ -41,7 +50,7 @@ struct CardBenefitRow: View {
                         .foregroundStyle(CardyColor.Text.brand)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    if let limit = display.limit {
+                    if let limit {
                         supportingText(limit)
                     }
                 }
@@ -49,7 +58,8 @@ struct CardBenefitRow: View {
             }
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 16)
+        .padding(.top, 15)
+        .padding(.bottom, 16)
         .background(CardyColor.Background.default)
         .overlay(alignment: .top) {
             if showsSeparator {
@@ -58,6 +68,13 @@ struct CardBenefitRow: View {
                     .frame(height: 1)
             }
         }
+    }
+
+    private func formattedDescription(_ description: String) -> String {
+        guard benefit.id == "SH-001-03",
+              !dynamicTypeSize.isAccessibilitySize,
+              let separator = description.range(of: ", ") else { return description }
+        return description.replacingCharacters(in: separator, with: "\n")
     }
 
     private func supportingText(_ text: String) -> some View {
