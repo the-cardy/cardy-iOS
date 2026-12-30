@@ -1,36 +1,52 @@
 # cardy-iOS
 카디의 숲에서 모카라떼 한입 ☕️
 
+<br>
+
+## 📱 프로젝트 소개
+
 cardy는 내가 등록한 카드의 혜택과 이용 조건을 한곳에서 확인하는 iOS 앱입니다.
+카드별 상세 화면에서 혜택과 유의사항을 확인할 수 있습니다.
 
-## 개발 환경
+<br>
 
-- Xcode 27 이상과 iOS Simulator 런타임
-- 최소 지원 버전 iOS 17.0
-- SwiftUI, Observation(`@Observable`), Swift Concurrency, `NavigationStack`
-- 단일 앱 타깃, Clean Architecture + MVVM, 생성자 의존성 주입
-- 패키지 관리는 Swift Package Manager를 사용합니다. Alamofire는 서버 연동 시 적용할 라이브러리로 결정했습니다.
+##  iOS Developer
 
-## 프로젝트 구조
+| [**이서영**](https://github.com/amie-lee) | [**김세령**](https://github.com/ser0kim) | [**김보영**](https://github.com/Eda3399) |
+| :---: | :---: | :---: |
+| | | |
+| `iOS Lead` | `iOS Developer` | `iOS Developer` |
+| | | |
 
-```text
-cardy/
-├── cardy.xcodeproj
-├── cardy/
-│   ├── App/             앱 진입점과 Repository 구현체 조립
-│   ├── Presentation/    기능별 View, ViewModel, SwiftUI 내비게이션
-│   ├── Domain/          카드 모델과 Repository 프로토콜
-│   ├── Data/            번들 카탈로그와 등록 정보 저장 구현
-│   └── Resources/       앱 에셋, 출시용 카탈로그, 개인정보 매니페스트
-├── cardyTests/          유닛 테스트, Stub, 합성 JSON fixture
-└── cardyUITests/        화면 전환 및 앱 실행 테스트
-```
+<br>
 
-`Presentation → Domain`과 `Data → Domain`으로 의존성을 둡니다. ViewModel은 Domain의 Repository 프로토콜을 생성자로 받고, `App`이 실제 구현체를 연결합니다. 첫 MVP에서는 이 경로로 직접 조회하며, 복잡한 비즈니스 규칙이 생기면 UseCase를 도입합니다.
+## 🛠️ 주요 기술 및 선택 이유
 
-카탈로그는 앱 번들의 `Resources/CardCatalog.json`에서 읽습니다. 1차 MVP용 카드와 혜택을 포함합니다. 등록한 카드는 `UserDefaults`에 ID 배열로 저장하며, 등록 순서와 중복 처리를 Repository에서 관리합니다. 합성 데이터는 `cardyTests/Fixtures/`에 둡니다.
+- **SwiftUI · Observation** — SwiftUI로 화면을 구성하고, `@Observable`을 사용해 ViewModel의 상태 변화를 화면에 반영합니다.
+- **Clean Architecture + MVVM** — 화면, 앱 로직, 데이터 저장의 책임을 분리해 각 부분을 수정하고 테스트하기 쉽게 구성합니다.
+- **Alamofire · async/await** — 서버 연동 시 Alamofire를 사용해 HTTP 요청, 응답 검증, JSON 디코딩의 반복 코드를 줄입니다. Swift의 `async/await`로 비동기 요청의 실행 순서와 오류 처리 흐름을 읽기 쉽게 작성합니다.
+- **SwiftLint** — 빌드 플러그인으로 팀의 Swift 코드 스타일 규칙을 검사합니다.
 
-## Git 컨벤션
+<br>
+
+## 📣 Coding Convention
+
+| 대상 | 기준 | 예시 |
+| --- | --- | --- |
+| 타입과 파일 | 타입은 `UpperCamelCase`로 쓰고, 주 타입 이름을 파일 이름으로 사용합니다. | `Card.swift`, `LocalCardRepository.swift` |
+| 화면과 화면 상태 | 기능 폴더 안에서 View와 ViewModel을 역할별로 구분합니다. | `Presentation/AddCard/View/AddCardView.swift`, `Presentation/AddCard/ViewModel/AddCardViewModel.swift` |
+| 프로퍼티·함수·enum case | `lowerCamelCase`로 쓰고 동작이나 의미가 드러나는 이름을 사용합니다. | `loadCards()`, `loadFailed`, `registerCards(ids:)` |
+| 유닛 테스트 | 테스트 대상이나 역할이 드러나는 파일 이름과, 검증할 동작이 드러나는 테스트 이름을 사용합니다. | `CardRepositoryTests.swift`, `decodesCatalogFieldsAndOptionalBenefitDetails()` |
+
+- **View**는 상태를 그리며 사용자 입력을 ViewModel에 전달합니다. 화면 전환은 View에서 기존 `NavigationStack`을 활용해 처리합니다.
+- **ViewModel**은 `@Observable`을 사용하고 Domain의 Repository 프로토콜을 생성자로 받습니다. 조회 결과와 화면 상태를 관리하고, View가 읽기만 하는 값은 `private(set)`을 사용합니다.
+- **App과 Data**는 각각 실제 의존성 조립과 저장·조회 구현을 맡습니다. 번들 JSON과 `UserDefaults` 접근은 Data에 두며, ViewModel에는 카드 모델과 Repository 계약을 전달합니다.
+- **비동기 작업**에는 `async/await`를 사용합니다. 화면에서 시작한 작업은 화면이 사라질 때의 취소를 고려하고, 카드 ID를 등록할 때는 기존 순서와 중복 처리 규칙을 유지합니다.
+- **테스트 데이터**는 테스트 타깃에 둡니다. 조회·저장 변경에는 Swift Testing으로 정상 경로와 관련 예외를 검증하고, 화면 전환 변경에는 기존 UI 테스트 흐름을 확인합니다.
+
+<br>
+
+## 🌱 Git Flow 전략
 
 ### 작업 유형
 
@@ -90,19 +106,41 @@ git switch -c feat/CDY-123
 
 충돌이 발생해 다른 작업의 변경까지 판단해야 한다면 관련 팀원과 리드에게 공유합니다. 에이전트는 사용자 확인을 받은 뒤 커밋·푸시·PR 생성을 진행합니다.
 
-## 코드 컨벤션
+<br>
 
-| 대상 | 기준 | 예시 |
-| --- | --- | --- |
-| 타입과 파일 | 타입은 `UpperCamelCase`로 쓰고, 주 타입 이름을 파일 이름으로 사용합니다. | `Card.swift`, `LocalCardRepository.swift` |
-| 화면과 화면 상태 | 기능 폴더 안에서 View와 ViewModel을 역할별로 구분합니다. | `Presentation/AddCard/View/AddCardView.swift`, `Presentation/AddCard/ViewModel/AddCardViewModel.swift` |
-| 프로퍼티·함수·enum case | `lowerCamelCase`로 쓰고 동작이나 의미가 드러나는 이름을 사용합니다. | `loadCards()`, `loadFailed`, `registerCards(ids:)` |
-| 유닛 테스트 | 테스트 대상이나 역할이 드러나는 파일 이름과, 검증할 동작이 드러나는 테스트 이름을 사용합니다. | `CardRepositoryTests.swift`, `decodesCatalogFieldsAndOptionalBenefitDetails()` |
+## 📁 프로젝트 폴더링 Convention
 
-- **View**는 상태를 그리며 사용자 입력을 ViewModel에 전달합니다. 화면 전환은 View에서 기존 `NavigationStack`을 활용해 처리합니다.
-- **ViewModel**은 `@Observable`을 사용하고 Domain의 Repository 프로토콜을 생성자로 받습니다. 조회 결과와 화면 상태를 관리하고, View가 읽기만 하는 값은 `private(set)`을 사용합니다.
-- **App과 Data**는 각각 실제 의존성 조립과 저장·조회 구현을 맡습니다. 번들 JSON과 `UserDefaults` 접근은 Data에 두며, ViewModel에는 카드 모델과 Repository 계약을 전달합니다.
-- **비동기 작업**에는 `async/await`를 사용합니다. 화면에서 시작한 작업은 화면이 사라질 때의 취소를 고려하고, 카드 ID를 등록할 때는 기존 순서와 중복 처리 규칙을 유지합니다.
-- **테스트 데이터**는 테스트 타깃에 둡니다. 조회·저장 변경에는 Swift Testing으로 정상 경로와 관련 예외를 검증하고, 화면 전환 변경에는 기존 UI 테스트 흐름을 확인합니다.
+```text
+cardy/
+├── cardy.xcodeproj
+├── cardy/
+│   ├── App/             앱 진입점과 Repository 구현체 조립
+│   ├── Presentation/    기능별 View, ViewModel, SwiftUI 내비게이션
+│   │   ├── AddCard/      카드 추가
+│   │   ├── CardDetail/   카드 상세
+│   │   ├── Common/       공통 UI와 유틸리티
+│   │   ├── MyCards/      내 카드 목록
+│   │   ├── Onboarding/   온보딩
+│   │   └── Root/         루트 화면과 내비게이션
+│   ├── Domain/          카드 모델과 Repository 프로토콜
+│   ├── Data/            번들 카탈로그와 등록 정보 저장 구현
+│   └── Resources/       앱 에셋, 출시용 카탈로그, 개인정보 매니페스트
+├── cardyTests/          유닛 테스트, Stub, 합성 JSON fixture
+└── cardyUITests/        화면 전환 및 앱 실행 테스트
+```
+
+`Presentation → Domain`과 `Data → Domain`으로 의존성을 둡니다. ViewModel은 Domain의 Repository 프로토콜을 생성자로 받고, `App`이 실제 구현체를 연결합니다. 첫 MVP에서는 이 경로로 직접 조회하며, 복잡한 비즈니스 규칙이 생기면 UseCase를 도입합니다.
+
+카탈로그는 앱 번들의 `Resources/CardCatalog.json`에서 읽습니다. 1차 MVP용 카드와 혜택을 포함합니다. 등록한 카드는 `UserDefaults`에 ID 배열로 저장하며, 등록 순서와 중복 처리를 Repository에서 관리합니다. 합성 데이터는 `cardyTests/Fixtures/`에 둡니다.
+
+새 Swift 파일은 역할에 맞는 폴더에 둡니다. 화면과 화면 상태는 `Presentation/<기능>/View`와 `Presentation/<기능>/ViewModel`에, 화면 전용 구성 요소는 해당 기능의 `Components`에 둡니다. 여러 화면이 함께 쓰는 UI는 `Presentation/Common`에 둡니다.
+
+<br>
+
+## ⚙️ 개발 환경
+
+- Xcode 27 이상과 iOS Simulator 런타임
+- 최소 지원 버전 iOS 17.0
+- 패키지 관리에는 Swift Package Manager를 사용합니다.
 
 실행·테스트 절차와 에이전트 작업·리뷰 기준은 [AGENTS.md](AGENTS.md)를 참고합니다.
