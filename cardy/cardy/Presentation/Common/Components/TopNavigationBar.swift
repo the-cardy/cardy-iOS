@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct TopNavigationBar: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+
     var title = ""
 
     func body(content: Content) -> some View {
@@ -27,22 +29,30 @@ struct TopNavigationBar: ViewModifier {
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .leading) {
-                    BackButton()
+                    BackButton(action: { dismiss() })
                         .padding(.leading, 6)
                 }
                 .background {
                     CardyColor.Background.default.ignoresSafeArea(edges: .top)
                 }
             }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 20)
+                    .onEnded { drag in
+                        let distance = drag.translation.width
+                        guard drag.startLocation.x <= 20,
+                              distance >= 64,
+                              abs(drag.translation.height) < distance / 2 else { return }
+                        dismiss()
+                    }
+            )
     }
 
     private struct BackButton: View {
-        @Environment(\.dismiss) private var dismiss
+        let action: () -> Void
 
         var body: some View {
-            Button {
-                dismiss()
-            } label: {
+            Button(action: action) {
                 Image(.navigationBack)
                     .renderingMode(.original)
                     .resizable()

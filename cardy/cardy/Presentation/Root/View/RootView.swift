@@ -97,6 +97,7 @@ struct RootView: View {
         .alert("다시 시도해 주세요", isPresented: $showRemovalError) {
             Button("확인", role: .cancel) {}
         }
+        .dynamicTypeSize(.large)
         .task(id: readAttempt) {
             await viewModel.loadStartScreen()
         }

@@ -41,6 +41,13 @@ final class cardyUITests: XCTestCase {
         backButton.tap()
 
         XCTAssertTrue(addCardButton.waitForExistence(timeout: 5))
+
+        addCardButton.tap()
+        XCTAssertTrue(backButton.waitForExistence(timeout: 5))
+        app.swipeRight()
+        XCTAssertTrue(backButton.isHittable)
+        swipeBackFromEdge(in: app)
+        XCTAssertTrue(addCardButton.waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -287,6 +294,10 @@ final class cardyUITests: XCTestCase {
         XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
         mrLife.tap()
         XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
+        swipeBackFromEdge(in: app)
+        XCTAssertTrue(mrLife.waitForExistence(timeout: 5))
+        mrLife.tap()
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 5))
 
         let removeCard = app.buttons["이 카드 삭제하기"]
         let confirmation = app.staticTexts["내 카드에서 삭제할까요?"]
@@ -330,9 +341,7 @@ final class cardyUITests: XCTestCase {
 
         XCTAssertTrue(addNori.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["뒤로가기"].exists)
-        let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.56))
-        let center = app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.56))
-        edge.press(forDuration: 0.05, thenDragTo: center)
+        swipeBackFromEdge(in: app)
         XCTAssertTrue(addNori.exists)
         capture(app, name: "Card add — after removing the last card")
         addNori.tap()
@@ -360,7 +369,7 @@ final class cardyUITests: XCTestCase {
         app.launch()
 
         openLegalLink("이용약관", in: app)
-        XCTAssertTrue(app.buttons["내 카드 추가하기"].isHittable)
+        XCTAssertTrue(app.buttons["내 카드 추가하기"].waitForExistence(timeout: 5))
 
         app.terminate()
         app.launchArguments = ["-registeredCardIDs", "(SH-001)"]
@@ -380,7 +389,15 @@ final class cardyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 5))
         XCTAssertEqual(app.state, .runningForeground)
-        app.buttons["뒤로가기"].tap()
+        XCTAssertTrue(app.buttons["뒤로가기"].isHittable)
+        swipeBackFromEdge(in: app)
+    }
+
+    @MainActor
+    private func swipeBackFromEdge(in app: XCUIApplication) {
+        let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.56))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.70, dy: 0.56))
+        edge.press(forDuration: 0.05, thenDragTo: end)
     }
 
     @MainActor
