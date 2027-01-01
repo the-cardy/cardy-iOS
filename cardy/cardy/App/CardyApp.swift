@@ -49,6 +49,11 @@ private final class FirebaseAppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        #if DEBUG
+        guard Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist") != nil else {
+            return true
+        }
+        #endif
         FirebaseApp.configure()
         return true
     }
