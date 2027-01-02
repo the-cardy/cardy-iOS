@@ -14,9 +14,12 @@ cardy는 내가 등록한 카드의 혜택과 이용 조건을 한곳에서 확�
 
 | [**이서영**](https://github.com/amie-lee) | [**김세령**](https://github.com/ser0kim) | [**김보영**](https://github.com/Eda3399) |
 | :---: | :---: | :---: |
-| | | |
+| <img src="Docs/Images/jessie.png" width="195" alt="이서영 프로필 이미지, 파란 카드를 든 로사"> | <img src="Docs/Images/meowth.png" width="130" alt="김세령 프로필 이미지, 파란 카드를 든 나옹"> | <img src="Docs/Images/james.png" width="160" alt="김보영 프로필 이미지, 파란 카드를 든 로이"> |
 | `iOS Lead` | `iOS Developer` | `iOS Developer` |
-| | | |
+
+> **우리는 카드 혜택을 접수하러 온 모켓단! 💳**<br>
+> 모르고 지나친 할인도, 헷갈리는 전월 실적 조건도 cardy에서 한눈에!<br>
+> 당신의 혜택이 또 날아가게 두진 않겠다!
 
 <br>
 
